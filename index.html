@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<!--
+Name: index.html
+Type: tool (web page)
+Description: Emotional Maturity Journey (العربية version): a 40-statement self-assessment in six areas, shown as a step-by-step journey with a results ladder, growth plan, PDF export and a live room for a couple. One file, no server.
+Date: 2026-12-10
+Status: draft
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رحلة النضج الوجداني</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="اختبار نضج وجداني يُلعب كرحلة من ست محطات و40 عبارة. تجيب على كل عبارة بدرجة من 1 إلى 4، ثم تظهر نتيجتك على سلّم من أربع مراحل مع خطة نمو وروابط وملف PDF. يمكن لشخصين اللعب معًا من جهازين ومقارنة النتائج. واجهة عربية من اليمين إلى اليسار بألوان بنفسجية وزرقاء.">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap">
+<script>try{var t=localStorage.getItem('emj.v1.theme');if(!/^(light|soft|dark)$/.test(t))t=document.documentElement.getAttribute('data-theme');document.documentElement.setAttribute('data-theme',/^(light|soft|dark)$/.test(t)?t:'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}</script>
+<style>
+/* Layout: one narrow column, one card per screen, bottom action bar on phones.
+   Colours: Transit Lab Baghdad brand (navy text, blue primary, teal as the single highlight). */
+:root {
+  --bg: #FFFFFF; --bg2: #F4F3FB; --panel: #FFFFFF; --ink: #15046D; --ink2: #504A86; --line: #D9D7EE;
+  --primary: #3943D0; --on-primary: #FFFFFF; --accent: #5AE5CA; --on-accent: #15046D;
+  --good: #1B7F5C; --warn: #A15C00;
+  --b0: #F3F2FB; --b1: #E8E7F7; --b2: #DCDAF1; --b3: #CDCAEA;
+  --p0: #3943D0; --p1: #C2410C; --p2: #0F766E; --p3: #A21CAF;
+  --shadow: 0 1px 0 rgba(21,4,109,.06), 0 8px 24px -12px rgba(21,4,109,.25);
+  --font: Poppins, "Noto Kufi Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r: 14px; --r-sm: 10px;
+  --fs: 16px; --lh: 1.6;
+}
+:root[lang="ar"] { --font: "Noto Kufi Arabic", Poppins, system-ui, "Segoe UI", Tahoma, sans-serif; --fs: 17px; --lh: 1.85; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0D0A26; --bg2: #15113A; --panel: #1A1546; --ink: #ECEAFF; --ink2: #B9B4EA; --line: #352C80;
+    --primary: #8F97FF; --on-primary: #0D0A26; --good: #5CD6A6; --warn: #F0B35A;
+    --b0: #14103A; --b1: #1F1A5A; --b2: #2D2680; --b3: #3D35A3;
+    --p0: #8F97FF; --p1: #FF9A6B; --p2: #4FD1C5; --p3: #F08BE8;
+    --shadow: 0 1px 0 rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.6);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="soft"] { --bg: #F1EFE9; --bg2: #E7E4DB; --panel: #FBFAF7; --line: #D6D2C6; --b0: #EDEAF6; --b1: #E1DEF1; --b2: #D3CFEA; --b3: #C3BEE2; --shadow: 0 1px 0 rgba(21,4,109,.05), 0 8px 24px -12px rgba(21,4,109,.18); }
+:root[data-theme="dark"] {
+  --bg: #0D0A26; --bg2: #15113A; --panel: #1A1546; --ink: #ECEAFF; --ink2: #B9B4EA; --line: #352C80;
+  --primary: #8F97FF; --on-primary: #0D0A26; --good: #5CD6A6; --warn: #F0B35A;
+  --b0: #14103A; --b1: #1F1A5A; --b2: #2D2680; --b3: #3D35A3;
+  --p0: #8F97FF; --p1: #FF9A6B; --p2: #4FD1C5; --p3: #F08BE8;
+  --shadow: 0 1px 0 rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.6);
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: auto; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: var(--fs); line-height: var(--lh);
+  padding-block: 0 24px; padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+  -webkit-text-size-adjust: 100%;
+}
+h1, h2, h3 { line-height: 1.3; margin: 0; text-wrap: balance; font-weight: 600; }
+h1 { font-size: clamp(1.7rem, 6.2vw, 2.4rem); }
+h2 { font-size: 1.3rem; } h3 { font-size: 1.05rem; }
+p { margin: 0; }
+a { color: var(--primary); text-underline-offset: 3px; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; border-radius: 6px; }
+.ic { display: inline-flex; vertical-align: middle; }
+.ic svg { width: 1.25em; height: 1.25em; stroke-width: 2; }
+.wrap { max-width: 680px; margin-inline: auto; }
+.muted { color: var(--ink2); }
+.small { font-size: .875rem; }
+.stack { display: flex; flex-direction: column; gap: 16px; }
+.stack-lg { display: flex; flex-direction: column; gap: 28px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.grow { flex: 1 1 auto; min-width: 0; }
+
+/* top bar */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 14px; }
+.brandmark { font-weight: 700; font-size: .95rem; letter-spacing: 0; display: flex; align-items: center; gap: 8px; }
+:root:not([lang="ar"]) .brandmark { letter-spacing: .01em; }
+.langlink { font-size: .9rem; text-decoration: none; border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px; color: var(--ink); }
+
+/* buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 20px;
+  border-radius: 12px; border: 2px solid var(--primary); background: var(--primary); color: var(--on-primary);
+  font-weight: 600; text-decoration: none; text-align: center; line-height: 1.3;
+}
+.btn:hover { filter: brightness(1.06); }
+.btn.sec { background: transparent; color: var(--primary); }
+.btn.ghost { background: transparent; border-color: var(--line); color: var(--ink); }
+.btn.block { width: 100%; }
+.btn.sm { min-height: 40px; padding: 6px 14px; font-size: .92rem; border-radius: 10px; }
+.btn[disabled] { opacity: .5; cursor: not-allowed; }
+.btn.danger { border-color: var(--warn); color: var(--warn); background: transparent; }
+
+/* cards */
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; }
+.card.raise { box-shadow: var(--shadow); }
+.card.tint { background: var(--bg2); border-color: transparent; }
+.eyebrow { font-size: .82rem; color: var(--ink2); font-weight: 500; }
+
+/* home */
+.hero { padding-block: 8px 4px; display: flex; flex-direction: column; gap: 14px; }
+.trail { display: flex; align-items: flex-start; gap: 0; margin-block: 6px; }
+.trail .stop { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; position: relative; text-align: center; }
+.trail .stop::before { content: ""; position: absolute; top: 20px; inset-inline-start: -50%; width: 100%; height: 3px; background: var(--line); z-index: 0; }
+.trail .stop:first-child::before { display: none; }
+.node { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--panel); border: 2px solid var(--line); color: var(--ink2); position: relative; z-index: 1; }
+.node.done { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.node.cur { border-color: var(--primary); color: var(--primary); box-shadow: 0 0 0 4px var(--accent); }
+.stop .lbl { font-size: .72rem; line-height: 1.25; color: var(--ink2); max-width: 64px; overflow-wrap: anywhere; }
+.pledge { counter-reset: p; display: flex; flex-direction: column; gap: 12px; padding: 0; margin: 0; list-style: none; }
+.pledge li { counter-increment: p; display: flex; gap: 12px; align-items: flex-start; }
+.pledge li::before { content: counter(p); flex: 0 0 28px; height: 28px; border-radius: 50%; background: var(--bg2); color: var(--primary); font-weight: 700; display: grid; place-items: center; font-size: .85rem; margin-top: 2px; }
+
+/* play */
+.roombar { display: flex; align-items: center; gap: 10px; background: var(--bg2); border-radius: 12px; padding: 8px 12px; margin-bottom: 10px; flex-wrap: wrap; }
+.avs { display: flex; gap: 6px; flex-wrap: wrap; }
+.av { display: inline-flex; align-items: center; gap: 6px; font-size: .82rem; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px 2px 6px; }
+:root[dir="rtl"] .av { padding: 2px 6px 2px 10px; }
+.mk-sw { width: 14px; height: 14px; display: inline-block; flex: 0 0 14px; }
+.prog { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin-block: 4px 12px; }
+.prog i { height: 6px; border-radius: 3px; background: var(--b2); overflow: hidden; display: block; }
+.prog i b { display: block; height: 100%; background: var(--primary); width: 0; transition: width .25s; }
+.prog i.cur { outline: 2px solid var(--accent); outline-offset: 1px; }
+.qcard { padding: 22px 20px; }
+.qtext { font-size: clamp(1.15rem, 4.6vw, 1.45rem); line-height: 1.6; font-weight: 500; text-wrap: pretty; }
+:root[lang="ar"] .qtext { line-height: 1.95; }
+.answers { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+.ans {
+  display: flex; align-items: center; gap: 14px; text-align: start; width: 100%; min-height: 58px; padding: 10px 16px; border-radius: 14px;
+  background: var(--panel); border: 2px solid var(--line); color: var(--ink); font-weight: 500;
+}
+.ans .n { flex: 0 0 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--b1); font-weight: 700; color: var(--primary); }
+.ans:hover { border-color: var(--primary); }
+.ans[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.ans[aria-pressed="true"] .n { background: var(--accent); color: var(--on-accent); }
+.tip { background: var(--bg2); border-radius: 12px; padding: 12px 14px; font-size: .92rem; }
+.qbar { display: flex; gap: 10px; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-top: 14px; }
+.toggle { display: inline-flex; align-items: center; gap: 8px; border: 2px solid var(--line); background: transparent; border-radius: 999px; padding: 6px 14px; min-height: 40px; font-size: .92rem; }
+.toggle[aria-pressed="true"] { border-color: var(--warn); color: var(--warn); font-weight: 600; }
+
+/* results */
+.tally { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.tally div { background: var(--bg2); border-radius: 12px; padding: 10px 6px; text-align: center; }
+.tally b { display: block; font-size: 1.6rem; line-height: 1.1; }
+.tally span { font-size: .78rem; color: var(--ink2); }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; font-size: .8rem; font-weight: 600; background: var(--b2); color: var(--ink); white-space: nowrap; }
+.chip.l3 { background: var(--accent); color: var(--on-accent); }
+.chip.l0, .chip.l1 { background: var(--b3); }
+
+/* ladder chart (HTML so it prints and exports with the page fonts) */
+.ladder { display: flex; flex-direction: column; gap: 14px; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: .85rem; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.lhdr, .ticks { display: grid; grid-template-columns: repeat(4, 1fr); }
+.lhdr span { text-align: center; font-size: .78rem; font-weight: 600; color: var(--ink2); padding-inline: 2px; overflow-wrap: anywhere; }
+.lrow { display: flex; flex-direction: column; gap: 3px; }
+.lhead { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; font-size: .9rem; font-weight: 600; }
+.lhead small { font-weight: 500; color: var(--ink2); font-size: .8rem; }
+.lanes { --ln: 24px; position: relative; height: calc(var(--lanes) * var(--ln)); border-radius: 8px; overflow: hidden; }
+.bands { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); }
+.bands i { display: block; border-inline-start: 1px solid var(--bg); }
+.bands i:nth-child(1) { background: var(--b0); } .bands i:nth-child(2) { background: var(--b1); }
+.bands i:nth-child(3) { background: var(--b2); } .bands i:nth-child(4) { background: var(--b3); }
+.mk { position: absolute; width: 16px; height: 16px; margin-inline-start: -8px; top: calc(var(--k) * var(--ln) + (var(--ln) - 16px) / 2); display: block; }
+.mk svg { display: block; width: 16px; height: 16px; }
+.mv { position: absolute; top: calc(var(--k) * var(--ln)); font-size: .78rem; font-weight: 700; line-height: var(--ln); color: var(--ink); }
+.ltr-nums { unicode-bidi: isolate; direction: ltr; display: inline-block; }
+td.ltr-nums, th.ltr-nums { display: table-cell; }
+.ticks { position: relative; font-size: .7rem; color: var(--ink2); line-height: 1.2; }
+.ticks span { text-align: start; padding-inline-start: 2px; }
+.ticks em { position: absolute; inset-inline-end: 2px; top: 0; font-style: normal; }
+.tbl { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.tbl th, .tbl td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
+.tbl th { color: var(--ink2); font-weight: 600; font-size: .78rem; }
+.tblwrap { overflow-x: auto; }
+details > summary { cursor: pointer; list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+.acc { border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); }
+.acc > summary { display: flex; align-items: center; gap: 12px; padding: 14px 16px; min-height: 56px; }
+.acc > summary .chev { margin-inline-start: auto; transition: transform .2s; }
+.acc[open] > summary .chev { transform: rotate(180deg); }
+.acc .body { padding: 0 16px 16px; display: flex; flex-direction: column; gap: 14px; }
+.aico { flex: 0 0 40px; height: 40px; border-radius: 12px; background: var(--b1); color: var(--primary); display: grid; place-items: center; }
+ul.plain { margin: 0; padding-inline-start: 1.2em; display: flex; flex-direction: column; gap: 8px; }
+ul.links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+ul.links a { display: flex; gap: 8px; align-items: flex-start; text-decoration: none; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); }
+ul.links a:hover { border-color: var(--primary); }
+ul.links .ic { color: var(--primary); margin-top: 3px; }
+ul.links small { display: block; color: var(--ink2); font-size: .78rem; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-weight: 600; font-size: .9rem; }
+.inp { min-height: 48px; border: 2px solid var(--line); border-radius: 12px; background: var(--panel); padding: 8px 14px; width: 100%; }
+.inp:focus { border-color: var(--primary); outline: none; }
+.code { font-family: ui-monospace, Menlo, Consolas, monospace; direction: ltr; unicode-bidi: isolate; letter-spacing: .08em; font-size: 1.35rem; font-weight: 700; }
+.toast { position: fixed; inset-inline: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); margin-inline: auto; max-width: 420px; background: var(--ink); color: var(--bg); padding: 12px 16px; border-radius: 12px; z-index: 50; text-align: center; font-size: .92rem; }
+.confirm { background: var(--bg2); border-radius: 12px; padding: 12px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.foot { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+bdi, .ltr { unicode-bidi: isolate; }
+.ltr { direction: ltr; display: inline-block; }
+.sticky-bar { position: sticky; bottom: 0; background: var(--bg); padding-block: 10px calc(10px + env(safe-area-inset-bottom, 0px)); margin-top: 10px; }
+
+/* report pages (also used by the PDF export and print) */
+#printRoot { display: none; }
+.rpt { background: #fff; color: #15046D; }
+.rpt-page { width: 794px; height: 1123px; padding: 44px 48px 56px; position: relative; overflow: hidden; background: #fff; color: #15046D; font-family: var(--font); font-size: 13px; line-height: 1.55; --ink: #15046D; --ink2: #504A86; --line: #D9D7EE; --bg: #fff; --bg2: #F4F3FB; --panel: #fff; --primary: #3943D0; --on-primary: #fff; --accent: #5AE5CA; --on-accent: #15046D;
+  --b0: #F3F2FB; --b1: #E8E7F7; --b2: #DCDAF1; --b3: #CDCAEA; --p0: #3943D0; --p1: #C2410C; --p2: #0F766E; --p3: #A21CAF; }
+:root[lang="ar"] .rpt-page { font-size: 13.5px; line-height: 1.85; }
+.rpt-page h1 { font-size: 24px; } .rpt-page h2 { font-size: 17px; margin-bottom: 8px; } .rpt-page h3 { font-size: 14px; }
+.rpt-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 3px solid #3943D0; padding-bottom: 10px; margin-bottom: 16px; }
+.rpt-foot { position: absolute; bottom: 20px; inset-inline: 48px; display: flex; justify-content: space-between; font-size: 10.5px; color: #504A86; }
+.rpt-page .stack { gap: 12px; }
+.rpt-page .card { padding: 12px 14px; border-radius: 10px; }
+.rpt-page .lanes { --ln: 22px; }
+.rpt-page .ladder { gap: 9px; }
+.rpt-page .acc-like { border: 1px solid #D9D7EE; border-radius: 10px; padding: 10px 12px; }
+.rpt-page ul.links a { padding: 4px 8px; border-radius: 6px; display: block; }
+.rpt-page ul.links { gap: 4px; }
+.rpt-page .chip { font-size: 11px; }
+.rpt-page .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.rpt-page .url { font-size: 10px; color: #504A86; direction: ltr; unicode-bidi: isolate; display: block; text-align: start; word-break: break-all; }
+#pdfStage { position: fixed; left: -12000px; top: 0; width: 794px; pointer-events: none; }
+
+@media (min-width: 720px) {
+  .answers { gap: 12px; }
+  .lanes { --ln: 26px; }
+  .rpt-page .lanes { --ln: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+@media print {
+  @page { size: A4; margin: 0; }
+  body { padding: 0; background: #fff; }
+  body > #app, body > .toast { display: none !important; }
+  #printRoot { display: block; }
+  .rpt-page { break-after: page; page-break-after: always; margin: 0; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+.themes { display: flex; gap: 8px; align-items: center; margin-inline-start: auto; margin-inline-end: 4px; }
+.tsw { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--line); padding: 0; position: relative; }
+.tsw.t-light { background: #FFFFFF; } .tsw.t-soft { background: #F1EFE9; } .tsw.t-dark { background: #0D0A26; }
+.tsw[aria-pressed="true"] { border-color: var(--primary); box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--primary); }
+
+</style>
+</head>
+<body>
+<div id="app" class="wrap">
+  <div id="top"></div>
+  <div id="roombar"></div>
+  <main id="view" aria-live="polite"></main>
+</div>
+<div id="printRoot" aria-hidden="true"></div>
+<div id="pdfStage" aria-hidden="true"></div>
+<script>window.__LANG__ = "ar"; window.__CFG__ = {"shareUrl": "https://faisalalyaseein.github.io/emotional-maturity-journey/", "otherUrl": "https://faisalalyaseein.github.io/emotional-maturity-journey/en.html"}; window.__ICONS__ = {"baby": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M9 12h.01\" /> <path d=\"M15 12h.01\" /> <path d=\"M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5\" /> <path d=\"M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1\" /> <\/svg>", "battery-medium": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <rect x=\"2\" y=\"7\" rx=\"2\" ry=\"2\" /> <line x1=\"22\" x2=\"22\" y1=\"11\" y2=\"13\" /> <line x1=\"6\" x2=\"6\" y1=\"11\" y2=\"13\" /> <line x1=\"10\" x2=\"10\" y1=\"11\" y2=\"13\" /> <\/svg>", "calendar-plus": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M8 2v4\" /> <path d=\"M16 2v4\" /> <path d=\"M21 13V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8\" /> <path d=\"M3 10h18\" /> <path d=\"M16 19h6\" /> <path d=\"M19 16v6\" /> <\/svg>", "check": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M20 6 9 17l-5-5\" /> <\/svg>", "chevron-down": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m6 9 6 6 6-6\" /> <\/svg>", "chevron-left": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m15 18-6-6 6-6\" /> <\/svg>", "chevron-right": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m9 18 6-6-6-6\" /> <\/svg>", "circle-help": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\" /> <path d=\"M12 17h.01\" /> <\/svg>", "cloud-rain": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242\" /> <path d=\"M16 14v6\" /> <path d=\"M8 14v6\" /> <path d=\"M12 16v6\" /> <\/svg>", "copy": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <rect x=\"8\" y=\"8\" rx=\"2\" ry=\"2\" /> <path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\" /> <\/svg>", "door-open": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M13 4h3a2 2 0 0 1 2 2v14\" /> <path d=\"M2 20h3\" /> <path d=\"M13 20h9\" /> <path d=\"M10 12v.01\" /> <path d=\"M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z\" /> <\/svg>", "external-link": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M15 3h6v6\" /> <path d=\"M10 14 21 3\" /> <path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\" /> <\/svg>", "eye-off": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49\" /> <path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\" /> <path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\" /> <path d=\"m2 2 20 20\" /> <\/svg>", "file-down": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\" /> <path d=\"M14 2v4a2 2 0 0 0 2 2h4\" /> <path d=\"M12 18v-6\" /> <path d=\"m9 15 3 3 3-3\" /> <\/svg>", "flag": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z\" /> <line x1=\"4\" x2=\"4\" y1=\"22\" y2=\"15\" /> <\/svg>", "flame": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\" /> <\/svg>", "footprints": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z\" /> <path d=\"M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z\" /> <path d=\"M16 17h4\" /> <path d=\"M4 13h4\" /> <\/svg>", "hand-heart": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16\" /> <path d=\"m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9\" /> <path d=\"m2 15 6 6\" /> <path d=\"M19.5 8.5c.7-.7 1.5-1.6 1.5-2.7A2.73 2.73 0 0 0 16 4a2.78 2.78 0 0 0-5 1.8c0 1.2.8 2 1.5 2.8L16 12Z\" /> <\/svg>", "heart-handshake": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\" /> <path d=\"M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66\" /> <path d=\"m18 15-2-2\" /> <path d=\"m15 18-2-2\" /> <\/svg>", "link": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\" /> <path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\" /> <\/svg>", "lock": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <rect x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /> <path d=\"M7 11V7a5 5 0 0 1 10 0v4\" /> <\/svg>", "log-in": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4\" /> <polyline points=\"10 17 15 12 10 7\" /> <line x1=\"15\" x2=\"3\" y1=\"12\" y2=\"12\" /> <\/svg>", "message-circle": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\" /> <\/svg>", "mountain-snow": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m8 3 4 8 5-5 5 15H2L8 3z\" /> <path d=\"M4.14 15.08c2.62-1.57 5.24-1.43 7.86.42 2.74 1.94 5.49 2 8.23.19\" /> <\/svg>", "plus": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M5 12h14\" /> <path d=\"M12 5v14\" /> <\/svg>", "printer": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\" /> <path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\" /> <rect x=\"6\" y=\"14\" rx=\"1\" /> <\/svg>", "rotate-ccw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" /> <path d=\"M3 3v5h5\" /> <\/svg>", "search": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <circle cx=\"11\" cy=\"11\" r=\"8\" /> <path d=\"m21 21-4.3-4.3\" /> <\/svg>", "share-2": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <circle cx=\"18\" cy=\"5\" r=\"3\" /> <circle cx=\"6\" cy=\"12\" r=\"3\" /> <circle cx=\"18\" cy=\"19\" r=\"3\" /> <line x1=\"8.59\" x2=\"15.42\" y1=\"13.51\" y2=\"17.49\" /> <line x1=\"15.41\" x2=\"8.59\" y1=\"6.51\" y2=\"10.49\" /> <\/svg>", "smile": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M8 14s1.5 2 4 2 4-2 4-2\" /> <line x1=\"9\" x2=\"9.01\" y1=\"9\" y2=\"9\" /> <line x1=\"15\" x2=\"15.01\" y1=\"9\" y2=\"9\" /> <\/svg>", "sprout": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M7 20h10\" /> <path d=\"M10 20c5.5-2.5.8-6.4 3-10\" /> <path d=\"M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z\" /> <path d=\"M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z\" /> <\/svg>", "tent": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M3.5 21 14 3\" /> <path d=\"M20.5 21 10 3\" /> <path d=\"M15.5 21 12 15l-3.5 6\" /> <path d=\"M2 21h20\" /> <\/svg>", "trees": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z\" /> <path d=\"M7 16v6\" /> <path d=\"M13 19v3\" /> <path d=\"M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5\" /> <\/svg>", "triangle-alert": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /> <path d=\"M12 9v4\" /> <path d=\"M12 17h.01\" /> <\/svg>", "unlink": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m18.84 12.25 1.72-1.71h-.02a5.004 5.004 0 0 0-.12-7.07 5.006 5.006 0 0 0-6.95 0l-1.72 1.71\" /> <path d=\"m5.17 11.75-1.71 1.71a5.004 5.004 0 0 0 .12 7.07 5.006 5.006 0 0 0 6.95 0l1.71-1.71\" /> <line x1=\"8\" x2=\"8\" y1=\"2\" y2=\"5\" /> <line x1=\"2\" x2=\"5\" y1=\"8\" y2=\"8\" /> <line x1=\"16\" x2=\"16\" y1=\"19\" y2=\"22\" /> <line x1=\"19\" x2=\"22\" y1=\"16\" y2=\"16\" /> <\/svg>", "user-round": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <circle cx=\"12\" cy=\"8\" r=\"5\" /> <path d=\"M20 21a8 8 0 0 0-16 0\" /> <\/svg>", "user": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\" /> <circle cx=\"12\" cy=\"7\" r=\"4\" /> <\/svg>", "users": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <path d=\"M16 3.13a4 4 0 0 1 0 7.75\" /> <\/svg>", "x": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" /> <\/svg>"};</script>
+<script>
+/* Scoring, level bands and result codes for the Emotional Maturity Journey.
+   Source: the six-area inventory (40 statements, scale 1 to 4) and its results chart.
+   Band bounds are read from the chart: each column lists the score where a level starts.
+   Assumption (to confirm): a score on a boundary belongs to the higher level.
+   Area 6: the chart's bottom tick is 9, but the lowest possible score is 10 (10 statements). */
+var EJ = (function () {
+  'use strict';
+  // n = number of statements; lo = first score of [infant, child, adolescent, adult]
+  var AREAS = [
+    { id: 1, icon: 'search',          n: 6,  lo: [6, 10, 15, 20] },
+    { id: 2, icon: 'unlink',          n: 6,  lo: [6, 10, 15, 20] },
+    { id: 3, icon: 'door-open',       n: 7,  lo: [7, 12, 17, 23] },
+    { id: 4, icon: 'battery-medium',  n: 6,  lo: [6, 10, 15, 20] },
+    { id: 5, icon: 'cloud-rain',      n: 5,  lo: [5, 9, 13, 17] },
+    { id: 6, icon: 'heart-handshake', n: 10, lo: [10, 16, 23, 30] }
+  ];
+  var TOTAL = AREAS.reduce(function (s, a) { return s + a.n; }, 0); // 40
+  var B32 = '0123456789abcdefghjkmnpqrstvwxyz';
+
+  function minOf(a) { return a.n; }
+  function maxOf(a) { return a.n * 4; }
+  function levelOf(a, score) {
+    var L = 0;
+    for (var i = 0; i < 4; i++) if (score >= a.lo[i]) L = i;
+    return L;
+  }
+  function band(a, i) { // inclusive score range of level i
+    return [a.lo[i], i < 3 ? a.lo[i + 1] - 1 : maxOf(a)];
+  }
+  // Position 0..1 along the four equal-width bands. Each possible score gets its own cell
+  // inside its band, so a dot never sits on a border and never leaves its band.
+  function pos(a, score) {
+    var L = levelOf(a, score), r = band(a, L);
+    return (L + (score - r[0] + 0.5) / (r[1] - r[0] + 1)) / 4;
+  }
+  function sums(answers) {
+    var k = 0, out = [];
+    for (var i = 0; i < AREAS.length; i++) {
+      var s = 0;
+      for (var j = 0; j < AREAS[i].n; j++) {
+        var v = answers[k++];
+        if (!(v >= 1 && v <= 4)) return null;
+        s += v;
+      }
+      out.push(s);
+    }
+    return out;
+  }
+  function validScores(sc) {
+    if (!Array.isArray(sc) || sc.length !== AREAS.length) return false;
+    for (var i = 0; i < AREAS.length; i++) {
+      var v = sc[i];
+      if (typeof v !== 'number' || v % 1 !== 0 || v < minOf(AREAS[i]) || v > maxOf(AREAS[i])) return false;
+    }
+    return true;
+  }
+  // Result code: 6 characters (5 bits each: score minus minimum) plus 1 check character.
+  function encode(sc) {
+    var s = '', chk = 0;
+    for (var i = 0; i < 6; i++) { var v = sc[i] - AREAS[i].n; s += B32[v]; chk += v * (i + 1); }
+    return s + B32[chk % 32];
+  }
+  function decode(code) {
+    code = String(code || '').toLowerCase();
+    if (code.length !== 7) return null;
+    var sc = [], chk = 0;
+    for (var i = 0; i < 6; i++) {
+      var v = B32.indexOf(code[i]);
+      if (v < 0) return null;
+      sc.push(v + AREAS[i].n); chk += v * (i + 1);
+    }
+    if (B32.indexOf(code[6]) !== chk % 32) return null;
+    return validScores(sc) ? sc : null;
+  }
+  // "#r-abc1234" or "#r-abc1234-def5678" -> list of score arrays
+  function parseResultHash(h) {
+    h = String(h || '').replace(/^#/, '');
+    var parts = h.split('-');
+    if (parts[0] !== 'r') return [];
+    var out = [];
+    for (var i = 1; i < parts.length && out.length < 3; i++) {
+      var d = decode(parts[i]);
+      if (d) out.push(d);
+    }
+    return out;
+  }
+  function parseRoomHash(h) {
+    var m = /^#?room-([0-9a-hjkmnp-tv-z]{10})$/.exec(String(h || ''));
+    return m ? m[1] : null;
+  }
+  function newRoomCode() {
+    var a = new Uint8Array(10), s = '';
+    (self.crypto || window.crypto).getRandomValues(a);
+    for (var i = 0; i < 10; i++) s += B32[a[i] % 32];
+    return s;
+  }
+  function cleanRoomCode(x) {
+    x = String(x || '').toLowerCase().replace(/^.*room-/, '').replace(/[^0-9a-z]/g, '');
+    return /^[0-9a-hjkmnp-tv-z]{10}$/.test(x) ? x : null;
+  }
+  return {
+    AREAS: AREAS, TOTAL: TOTAL, minOf: minOf, maxOf: maxOf, levelOf: levelOf, band: band, pos: pos,
+    sums: sums, validScores: validScores, encode: encode, decode: decode,
+    parseResultHash: parseResultHash, parseRoomHash: parseRoomHash, newRoomCode: newRoomCode, cleanRoomCode: cleanRoomCode
+  };
+})();
+if (typeof module !== 'undefined') module.exports = EJ;
+
+</script>
+<script>
+/* Content for the Emotional Maturity Journey: Arabic (ar) and English (en).
+   Statements are close paraphrases of the supplied inventory (not word for word).
+   Level descriptions paraphrase the inventory's interpretation page.
+   Growth steps, group questions and links are additions by the builder, not from the inventory. */
+var CONTENT = {
+/* ====================================================================== ARABIC */
+ar: {
+  title: 'رحلة النضج الوجداني',
+  ui: {
+    tagline: 'ست محطات و40 عبارة. في النهاية تعرف أين وصلت في كل مجال، وما الخطوة التالية.',
+    startSolo: 'ابدأ الرحلة', startGroup: 'العباها سوية مع شريكك', joinGroup: 'انضم إلى غرفة شريكك',
+    lastResult: 'آخر نتيجة محفوظة', seeResult: 'اعرض النتيجة', camps: 'المحطات الست',
+    pledgeTitle: 'قبل أن تبدأ',
+    pledge: [
+      'هذا ليس امتحانًا. هو دليل يُريك المجالات التي تحتاج نموًا في رحلتك نحو النضج.',
+      'ستكون متأكدًا من بعض العبارات وغير متأكد من غيرها. هذا طبيعي.',
+      'عندما لا نتأكد نميل إلى رفع درجتنا أو خفضها. الرفع ليس نضجًا والخفض ليس تواضعًا، وكلاهما يدل على ضعف في معرفة الذات.',
+      'الهدف ليس وضع لقب على نفسك. استخدمه كدليل وارجع إليه من وقت لآخر لتقيس تقدمك. وأنصح أن يبقى شأنًا بينك وبين نفسك.'
+    ],
+    ready: 'أنا جاهز', camp: 'المحطة', of: 'من', statement: 'العبارة', back: 'السابق', next: 'التالي',
+    begin: 'ابدأ المحطة', continueTo: 'تابع إلى المحطة التالية', seeResults: 'اعرض نتيجتي',
+    scaleTitle: 'إلى أي درجة تنطبق عليّ هذه العبارة؟',
+    scale: ['لا تنطبق أبدًا', 'تنطبق أحيانًا', 'تنطبق غالبًا', 'تنطبق دائمًا'],
+    unsure: 'لست متأكدًا', unsureOn: 'سجّلتها كعبارة غير مؤكدة',
+    unsureTip: 'لست متأكدًا؟ تذكّر آخر مرة حدث فيها هذا الموقف فعلًا، أو ماذا يقول عنك شخص قريب منك. اختر الدرجة الصادقة لا الدرجة اللطيفة. سأذكّرك بالعبارات غير المؤكدة في النتيجة لتسأل عنها من يعرفك.',
+    campDone: 'اكتملت المحطة', campDoneText: 'لن تظهر درجة هذه المحطة الآن حتى لا تتأثر إجاباتك التالية. ستجدها في النتيجة النهائية.',
+    talkTitle: 'للحديث مع من يلعب معك', exit: 'خروج', exitConfirm: 'العودة للقائمة؟ إجاباتك محفوظة على هذا الجهاز.',
+    resume: 'أكمل من حيث توقفت', restart: 'ابدأ من جديد', restartConfirm: 'سيتم مسح إجاباتك الحالية (نتائجك المحفوظة تبقى). تأكيد؟', yes: 'نعم', no: 'لا',
+    resultsTitle: 'نتيجتك', stageWord: 'المرحلة', score: 'الدرجة', range: 'المدى',
+    notDiagnosis: 'هذه المراحل دليل للنمو وليست حكمًا على قيمتك ولا تشخيصًا نفسيًا.',
+    tallyTitle: 'ملخص مراحلك', priority: 'أولى مجالات النمو', priorityNone: 'أنت في مرحلة الراشد في كل المجالات. حافظ على الممارسة وراجع نفسك من وقت لآخر.',
+    strongest: 'أقوى مجال',
+    chartTitle: 'سلّم النضج في المجالات الست', chartHow: 'كل صف مجال. الأقسام الأربعة متساوية العرض وهي المراحل، والأرقام تحتها هي الدرجة التي تبدأ عندها كل مرحلة. العلامة تقع في خانة درجتك بالضبط.',
+    themeLabel: 'لون الخلفية', themeNames: { light: 'أبيض', soft: 'فاتح هادئ', dark: 'داكن' }, tableView: 'عرض الجدول', colArea: 'المجال', colScore: 'الدرجة', colRange: 'المدى الممكن', colGap: 'فرق المراحل', startTalk: 'ابدآ الحديث من هنا، حيث تختلف مرحلتاكما أكثر', colStage: 'المرحلة', colPrev: 'السابقة', colChange: 'التغيير',
+    prevLegend: 'المحاولة السابقة', youName: 'أنا', sameNote: 'الدرجة التي تقع على حدّ مرحلتين تُحسب في المرحلة الأعلى.',
+    planTitle: 'خطة النمو', planNote: 'اقتراحات عامة وروابط مجانية، من اختياري أنا وليست من نص الاختبار. الروابط بالإنجليزية. إن كان الألم ثقيلًا أو طويلًا فتحدث إلى مختص.',
+    steps: 'خطوات تبدأ بها', links: 'روابط تساعدك', openLink: 'يفتح في صفحة جديدة',
+    unsureTitle: 'عبارات لم تكن متأكدًا منها', unsureText: 'اسأل شخصًا قريبًا منك عنها. رأيه قد يكشف ما لا تراه.', unsureNone: 'لم تُعلّم أي عبارة كغير مؤكدة.',
+    actions: 'احفظ وشارك', pdf: 'حمّل PDF', print: 'اطبع', pdfBusy: 'جارٍ تجهيز الملف...', pdfDone: 'تم تجهيز الملف', pdfFail: 'تعذر تجهيز الملف. جرّب الطباعة من المتصفح.',
+    copyCode: 'انسخ رابط نتيجتي', copied: 'تم النسخ', copyFail: 'تعذر النسخ. حدّد النص وانسخه يدويًا.',
+    whatsapp: 'أرسل الخطة عبر واتساب', remind: 'ذكّرني بإعادة الاختبار', remindNote: 'التذكير بعد 90 يومًا، وهذا اقتراحي وليس من الاختبار.',
+    retake: 'أعد الاختبار', history: 'محاولاتي', historyEmpty: 'سيُحفظ هنا كل اختبار تكمله على هذا الجهاز لتقارن تقدمك.', savedOn: 'محفوظ بتاريخ',
+    clearHistory: 'امسح المحاولات', exportTitle: 'انقل تقدمك إلى جهاز آخر', exportCopy: 'انسخ رمز التقدم', importPaste: 'ألصق رمز التقدم هنا', importBtn: 'استيراد', importOk: 'تم استيراد التقدم', importBad: 'الرمز غير صالح',
+    compareTitle: 'قارن مع الأصدقاء', compareNote: 'ألصق رابط نتيجة صديق أو رمزها لتظهر بجانب نتيجتك. الرمز يحمل 6 أرقام فقط، لا إجاباته ولا اسمه.',
+    compareLabel: 'اسم الصديق', comparePaste: 'رابط النتيجة أو رمزها', compareAdd: 'أضف', compareBad: 'الرمز غير صالح', compareFull: 'يظهر شخصان كحد أقصى', remove: 'إزالة',
+    friend: 'صديق', mine: 'نتيجتي',
+    groupTitle: 'اللعب كزوجين', groupPrivacy: 'تبقى إجاباتك عندك. لا يُرسل للمجموعة إلا اسمك وتقدّمك في المحطات. ولا تظهر درجاتك لأحد إلا إذا ضغطت زر المشاركة بنفسك.',
+    nickLabel: 'اسمك في اللعبة', nickPh: 'اسم قصير', createRoom: 'أنشئ غرفة', joinRoom: 'انضم', roomCode: 'رمز الغرفة', roomCodePh: 'الصق الرمز أو الرابط',
+    connecting: 'جارٍ الاتصال...', connected: 'متصل', roomFail: 'تعذر الاتصال بالغرفة. تأكد من الإنترنت وحاول مرة أخرى.',
+    roomUnavailableArtifact: 'الغرف المباشرة هنا تعمل فقط لمن دُعي إلى الصفحة بحساب. يمكنك اللعب لوحدك ثم مقارنة النتائج برابط النتيجة.',
+    inviteTitle: 'ادعُ أصدقاءك', inviteText: 'أرسل الرابط لشريكك. كل واحد يلعب على جهازه وبسرعته، والغرفة تتسع لاثنين.',
+    copyInvite: 'انسخ رابط الدعوة', copyCodeOnly: 'انسخ الرمز', whatsappInvite: 'ادعُ عبر واتساب', leave: 'غادر الغرفة', members: 'اللاعبون', you: 'أنت',
+    inCamp: 'في المحطة', finished: 'أنهى الرحلة', waiting: 'لم يبدأ', roomFull: 'الغرفة تتسع لاثنين فقط، وقد دخلها أكثر من ذلك.',
+    shareToGroup: 'شارك درجاتي مع المجموعة', shareOn: 'درجاتك ظاهرة للمجموعة', shareOff: 'درجاتك مخفية عن المجموعة', shareHint: 'تُرسل 6 أرقام فقط (درجة كل مجال). يمكنك إيقاف المشاركة في أي وقت.',
+    pendingTitle: 'لم يشاركوا بعد', groupChart: 'نتائج المجموعة', groupTalk: 'أسئلة للحديث معًا', revealNow: 'اعرض ما وصل حتى الآن',
+    langLink: 'English', langHref: 'en.html',
+    prevAttempt: 'قارن بالمحاولة السابقة', savedLocal: 'حُفظت نتيجتك على هذا الجهاز.', storageOff: 'التخزين في هذا المتصفح غير متاح. انسخ رمز التقدم إن أردت الاحتفاظ بنتيجتك.',
+    reportTitle: 'تقرير رحلة النضج الوجداني', reportFoot: 'تقرير شخصي. دليل للنمو وليس تشخيصًا.', page: 'صفحة', dateWord: 'التاريخ', nameWord: 'الاسم',
+    levelsTitle: 'ماذا تعني كل مرحلة؟', assumptions: 'ملاحظات على طريقة الحساب',
+    assumptionsText: [
+      'الدرجة في كل مجال هي مجموع إجاباتك (من 1 إلى 4) في عبارات ذلك المجال.',
+      'حدود المراحل مأخوذة من جدول النتائج في الاختبار. الدرجة التي تقع على بداية مرحلة تُحسب في تلك المرحلة.',
+      'في المجال السادس يبدأ الجدول من 9 بينما أقل درجة ممكنة 10 (10 عبارات)، ولا يغيّر هذا شيئًا في المراحل.'
+    ],
+    footNote: 'عبارات الاختبار معاد صياغتها من الوثيقة التي قدّمها صاحب الصفحة.',
+    close: 'إغلاق', loading: 'جارٍ التحميل...', toastRoomJoined: 'انضممت إلى الغرفة', youAre: 'أنت',
+    areaShort: 'مجال', sureNote: 'غير مؤكد'
+  },
+  levels: [
+    { name: 'رضيع وجدانيًا', short: 'رضيع',
+      text: 'مثل الرضيع، أفكر في من يرعاني أكثر مما أفكر في رعاية الآخرين. أجد صعوبة في وصف ما أشعر به بطريقة صحية، ونادرًا ما أدخل إلى عالم غيري العاطفي. تحركني رغبتي في الإشباع الفوري، وقد أستخدم الناس لسدّ حاجاتي دون أن أنتبه لأثر تصرفي عليهم وجرحي لهم. قد يراني الآخرون أنانيًا قليل الحساسية.' },
+    { name: 'طفل وجدانيًا', short: 'طفل',
+      text: 'مثل الطفل، عندما تسير الأمور كما أريد أشعر بالرضا وأبدو متوازنًا، وعندما يأتي الإحباط أو الضغط أضطرب بسرعة. أفسّر الاختلاف في الرأي هجومًا شخصيًا وأنجرح بسهولة. إذا لم تسر الأمور كما أريد أشتكي أو أنسحب أو أسخر أو أتلاعب، وأحيانًا أنتقد وأهاجم. يصعب عليّ الحوار الهادئ وقول ما أريده بمحبة ونضج.' },
+    { name: 'مراهق وجدانيًا', short: 'مراهق',
+      text: 'مثل المراهق، أعرف كيف ينبغي أن أتصرف لأنسجم مع عالم الكبار، لكنني أشعر بالتهديد من داخلي عند أي نقد وأدافع عن نفسي بسرعة. أحتفظ دون وعي بسجل لما قدمته للآخرين لأنتظر منهم الرد. في الخلاف قد أعترف ببعض الخطأ لكنني أحرص على أن أبيّن أن خطأهم أكبر. ولأنني مشغول بحماية نفسي يصعب عليّ أن أسمع ألم غيري وحاجاته دون أن ينشغل ذهني بنفسي.' },
+    { name: 'راشد وجدانيًا', short: 'راشد',
+      text: 'أستطيع أن أحترم الناس وأحبهم دون أن أحتاج إلى تغييرهم أو الحكم عليهم أو التحكم بهم، ولا أنتظر من أحد الكمال أو أن يسدّ كل حاجاتي. أعبّر عن قناعاتي بهدوء أمام من يخالفني. أتحمل مسؤولية أفكاري ومشاعري وأهدافي وتصرفاتي فقط، ولا أنزلق إلى دور الضحية أو الشفقة على النفس أو لوم الآخرين تحت الضغط. أحدد حدودي وأقولها بوضوح. أنا على اتصال عميق بمشاعري الحقيقية وأستطيع دخول عالم الآخرين، وعندي قناعة داخلية بقيمتي لا تحتاج إلى إثبات.' }
+  ],
+  areas: [
+    { name: 'انظر أعمق من السطح', short: 'معرفة الذات',
+      blurb: 'ما مدى معرفتك بما يجري تحت السطح: مشاعرك والأجزاء المخفية فيك وغضبك، ومن تسمح له برؤيتها.',
+      talk: ['أي شعور تسهل عليك تسميته، وأي شعور يصعب؟', 'من في حياتك يرى الأجزاء التي نادرًا ما تُظهرها؟'],
+      start: ['ثلاث مرات في اليوم توقف وسمِّ شعورًا واحدًا بكلمة. إن صعبت عليك الكلمات فقائمة المشاعر تساعدك.', 'اكتب نحو 10 دقائق عن أمر يضايقك، لنفسك فقط، دون تدقيق أو تصحيح.'],
+      next: ['هذا الأسبوع أخبر شخصًا آمنًا بشعور واحد تحتفظ به عادةً لنفسك.', 'عند ظهور الغضب اسأل: ما الذي يحميه؟ حاجة أم جرح أم خوف؟ ثم قرر ماذا تفعل به.'],
+      keep: ['خصّص وقتًا أسبوعيًا للخلوة والتأمل ولاحظ ما تتجنب النظر إليه.', 'اطلب من شخص قريب أن يقول لك ما يراه فيك وقد يفوتك.'] },
+    { name: 'حرّر نفسك من قبضة الماضي', short: 'الماضي والعائلة',
+      blurb: 'إلى أي حد ما زال تاريخ عائلتك وماضيك يقودان ردود أفعالك، وكيف تصالحهما.',
+      talk: ['أي عادة من عائلتك أنت سعيد أنك احتفظت بها، وأيها تعمل على تغييرها؟', 'ما الحدث من ماضيك الذي شكّلك أكثر من غيره؟'],
+      start: ['ارسم شجرة عائلة بسيطة (جينوغرام) لثلاثة أجيال وعلّم الأنماط التي تراها: الغضب والصمت والأسرار وعادات المال.', 'اختر حدثًا كبيرًا لم تتحدث عنه (فقد أو فشل أو انتقال) وحدّث به شخصًا موثوقًا أو مختصًا.'],
+      next: ['اختر طريقة عائلية قديمة في معالجة الخلاف ما زلت تستعملها، وجرّب هذا الأسبوع بديلًا مباشرًا ومحترمًا.', 'اكتب رسالة شكر عن تجربة صعبة مررت بها وما بنته فيك.'],
+      keep: ['لاحظ اللحظات التي تريد فيها موافقة الآخرين، واسأل: ماذا كنت سأفعل لو لم يعرف أحد؟', 'احكِ قصتك لمن هو أصغر منك أو أحدث في الرحلة، فالتحدث بها بصوت عالٍ يخفف حملها.'] },
+    { name: 'عِش بتواضع وانفتاح', short: 'التواضع',
+      blurb: 'كيف تتعامل مع الخطأ والنقد والقرب من الناس.',
+      talk: ['متى كانت آخر مرة قلت فيها «كنت مخطئًا»؟ كيف شعرت؟', 'كيف تتصرف عادة أمام النقد، وكيف سيصف ذلك أقرب الناس إليك؟'],
+      start: ['في المرة القادمة التي تخطئ فيها قلها بجملة واحدة دون «لكن»: «أخطأت، وأنا آسف».', 'اسأل شخصًا: «ما الذي أفعله ويجرحك أو يزعجك؟» وقل له «شكرًا» فقط.'],
+      next: ['عند النقد توقف وتنفس وأعد ما سمعته قبل أن ترد.', 'عندما تحكم على أحد اسأل نفسك: ما الألم أو القصة التي لا أعرفها عنه؟'],
+      keep: ['اطلب الملاحظات بانتظام وأرِ الناس ما غيّرته بسببها.', 'شارك أحدًا بفشل من فشلك ليشعر الآخرون بالأمان في مشاركة فشلهم.'] },
+    { name: 'اقبل حدودك', short: 'الحدود',
+      blurb: 'إلى أي حد تعرف ما تستطيع حمله ومتى تتوقف وترتاح وتقول لا.',
+      talk: ['ما الذي تحمله الآن ويمكنك أن تضعه؟', 'متى كانت آخر «لا» قلتها، وماذا حمت أو كلّفت؟'],
+      start: ['اكتب ما تحمله الآن، وعلّم شيئًا واحدًا يمكنك تركه أو تفويضه أو تأجيله.', 'تدرب هذا الأسبوع على «لا» مهذبة: «لا أستطيع أن آخذ هذا الآن».'],
+      next: ['قبل أن تساعد اسأل: هل هذا حمله هو أم أشاركه فيه؟ اعرض المساعدة ولا تستولِ على المهمة.', 'ضع الراحة في جدولك كموعد، وتعلّم علاماتك المبكرة لنفاد الطاقة.'],
+      keep: ['راجع التزاماتك كل شهر وحافظ على التوازن بين العمل والراحة واللعب.', 'احترامك لحدودك يساعد من حولك على وضع حدودهم.'] },
+    { name: 'اقبل الخسارة والحزن', short: 'الحزن والفقد',
+      blurb: 'كيف تواجه الخسارة والخيبة بدل أن تغطيهما.',
+      talk: ['أي خسارة لم تعطها وقتًا كافيًا؟', 'كيف تشعر عندما يجلس أحد بجانب حزنك دون أن يحاول إصلاحه؟'],
+      start: ['سمِّ خسارة أو خيبة واحدة كنت تتجاوزها، بصوت عالٍ أو على الورق.', 'امنح نفسك وقتًا قصيرًا منتظمًا لتشعر بها (اجلس أو ابكِ أو اكتب) بدل أن تبقى مشغولًا.'],
+      next: ['قل لشخص «أنا حزين على هذا» دون أن تضيف «لكن لا بأس».', 'اسأل ما الذي تحت الحزن: حاجة أم أمل أم علاقة تشتاق إليها.'],
+      keep: ['كن حاضرًا مع من يحزن دون أن تصلح أمره أو تستعجله.', 'أحيِ الخسائر المهمة بطقس: رسالة أو زيارة أو شمعة.'] },
+    { name: 'خلّ التعاطف نموذج حبك', short: 'التعاطف',
+      blurb: 'مدى قدرتك على دخول عالم إنسان آخر وحبه كما هو.',
+      talk: ['متى كانت آخر مرة شعرت فيها أن أحدًا سمعك حقًا؟', 'عالم من تحب أن تفهمه أكثر؟'],
+      start: ['في حوارك القادم استمع دون أن تجهّز ردّك، ثم أعد ما سمعته.', 'اسأل: «كيف هذا بالنسبة لك؟» وانتظر.'],
+      next: ['جرّب صيغة «أنا»: «شعرت بالأذى عندما...» بدل «أنت دائمًا...».', 'عندما تفترض الأسوأ في أحد، تحقق من ذلك معه بلطف.'],
+      keep: ['ابنِ صداقة مع شخص يختلف عنك في الخلفية أو الثقافة أو التعليم.', 'احزن مع الحزانى وافرح مع الفرحين، وكن حاضرًا في الحالتين.'] }
+  ],
+  questions: [
+    ['أقدر أن أعرف بسهولة ما الذي أشعر به.',
+     'عندي استعداد أن أستكشف الأجزاء المجهولة أو غير المقبولة في نفسي وأعمل على تغييرها.',
+     'أستمتع بالجلوس مع نفسي للتأمل والتفكير.',
+     'أقدر أن أشارك مشاعري بحرية: فرحي وألمي ورغباتي وغيرها.',
+     'أقدر أن أغضب وأعبّر عن غضبي وأتعامل معه بطريقة تفيد نموّي ونموّ من حولي.',
+     'أعترف لنفسي بمشاعري ومعتقداتي وشكوكي وصراعاتي وجراحي العميقة المخفية، وأشاركها بصدق مع بعض المقرّبين.'],
+    ['أحلّ الخلافات مع الآخرين بطريقة واضحة ومباشرة ومحترمة، لا بالطريقة التي تعلمتها في عائلتي: السخرية أو الكلام الجارح أو التجنب أو ترك التوتر يكبر حتى ينفجر أو الشكوى لشخص ثالث بدل مواجهة صاحب الشأن.',
+     'عند الأحداث الكبيرة في حياتي أطلب المساعدة عادةً ولا أتركها تمرّ: وفاة، علاقة عاطفية، زواج فاشل أو طلاق، مرض، أزمة إيمان، فشل دراسي أو مهني، مشكلة مالية كبيرة، الهجرة إلى بلد جديد.',
+     'أستطيع أن أنظر إلى ماضيّ وأشكر الله على تجاربي وأرى كيف استخدمها في تشكيل شخصيتي الفريدة اليوم.',
+     'حين أنظر إلى تاريخ عائلتي أرى أن بعض الأخطاء المتكررة عبر الأجيال انتقلت إليّ: عيوب في الشخصية كالكذب أو الشك أو كتمان الأسرار، وطرق موروثة في التعامل مع المشاعر والمال والحزن، وطرق غير صحية في التعامل مع الناس كالعنف أو التجاهل أو المنافسة أو النميمة.',
+     'لا أحتاج دائمًا إلى موافقة الآخرين لأشعر أنني بخير.',
+     'أشعر أن ماضيّ ملكي وأنني أمسك بزمامه؛ لا أشعر بالخزي منه ولا ألوم الآخرين عليه.'],
+    ['أعترف عادةً عندما أكون مخطئًا وأطلب السماح من الآخرين.',
+     'أستطيع أن أتحدث بحرية عن ضعفي وفشلي وأخطائي.',
+     'يصفني الآخرون عادةً بأنني قريب منهم ومتاح عاطفيًا وشفاف.',
+     'يقول المقرّبون مني إنني لست ممن ينجرح أو ينزعج بسهولة.',
+     'عندي استعداد ثابت ومستمر لسماع النقد والملاحظات البنّاءة والتعلم منها.',
+     'نادرًا ما أحكم على الآخرين أو أنتقدهم.',
+     'يقول الآخرون عني إنني بطيء في الكلام سريع في الاستماع، وأحسن رؤية الأمور من وجهة نظرهم.'],
+    ['لم يتهمني أحد يومًا بأنني «أحاول أن أفعل كل شيء» أو «أحمل أكثر مما أطيق».',
+     'أستطيع أن أقول «لا» للطلبات والفرص التي تأتيني حتى لا أرهق نفسي.',
+     'أعرف المواقف التي أكون فيها نافعًا ومفيدًا، والمواقف التي أكون فيها عبئًا بدل أن أساعد.',
+     'يسهل عليّ التمييز بين مواقف أحمل فيها عن غيري ومواقف أترك فيها غيري يحمل حمله بنفسه.',
+     'أعرف حدود طاقتي النفسية والاجتماعية والجسدية والروحية، فأتوقف أحيانًا لأرتاح و«أملأ الخزّان» من جديد.',
+     'يقول المقرّبون مني إنني أوازن توازنًا صحيًا بين العمل واللعب.'],
+    ['أعترف بوضوح عندما أمرّ بخسارة أو إحباط.',
+     'عندما أمرّ بإحباط أو خسارة أعترف بمشاعري ولا أتظاهر بأن كل شيء بخير.',
+     'أخصص وقتًا لأحزن على ما فقدته.',
+     'كثيرًا ما يلجأ إليّ من يمرّون بألم وحزن، لأنهم يرون أنني مرتاح مع الحزن والفقد في حياتي ولا أنكرهما.',
+     'أستطيع أن أبكي وأشعر بالحزن أو الكآبة وأبحث عن أسبابها العميقة.'],
+    ['أدخل بانتظام إلى عالم الآخرين ومشاعرهم وأتواصل معهم بعمق، وأقضي وقتًا أحاول فيه أن أرى الدنيا من وجهة نظرهم.',
+     'يعتبرني المقرّبون مني مستمعًا متجاوبًا.',
+     'عندي إحساس صحي بهويتي: من أنا، ومن أين جئت، وما قيمي، وما الذي أحبه وأكرهه وما يميّز شخصيتي.',
+     'أستطيع أن أتقبل نفسي كما أنا.',
+     'أستطيع تكوين صداقات عميقة مع أناس من خلفيات وثقافات وجنسيات ومستويات تعليمية واجتماعية مختلفة.',
+     'يقول المقرّبون مني إنني أحزن مع الحزانى وأفرح مع الفرحين.',
+     'أتقبل عندما يصحح لي الآخرون افتراضاتي الجارحة عنهم، وأسهّل عليهم ذلك.',
+     'عندما أواجه من أساء إليّ أتكلم بصيغة «أنا» عمّا أشعر به أكثر من لغة الاتهام («أنت...» أو «هم...»)، وأتحدث عن شعوري تجاه ما جرى أكثر من الحديث عن الحدث نفسه.',
+     'نادرًا ما أتسرع في الحكم على الآخرين، بل أميل إلى نشر السلام والمصالحة.',
+     'يصفني الناس بأنني شخص يجعل محبة الآخرين محبةً صحيحة أولوية في حياته.']
+  ]
+},
+/* ====================================================================== ENGLISH */
+en: {
+  title: 'Emotional Maturity Journey',
+  ui: {
+    tagline: 'Six camps and 40 statements. At the end you see where you stand in each area and what to work on next.',
+    startSolo: 'Start the journey', startGroup: 'Play with your partner', joinGroup: 'Join your partner\'s room',
+    lastResult: 'Last saved result', seeResult: 'Show result', camps: 'The six camps',
+    pledgeTitle: 'Before you begin',
+    pledge: [
+      'This is not an exam. It points to the areas that need growth on your journey toward maturity.',
+      'You will be sure about some statements and unsure about others. That is fine.',
+      'When we are unsure we tend to score ourselves higher or lower. A higher score is not maturity and a lower one is not humility. Both show less self-awareness.',
+      'The aim is not to label yourself. Use it as a guide and come back from time to time to measure your progress. Keep it personal, between you and yourself.'
+    ],
+    ready: 'I am ready', camp: 'Camp', of: 'of', statement: 'Statement', back: 'Back', next: 'Next',
+    begin: 'Begin this camp', continueTo: 'Continue to the next camp', seeResults: 'Show my result',
+    scaleTitle: 'How true is this statement for me?',
+    scale: ['Never true', 'Sometimes true', 'Often true', 'Always true'],
+    unsure: 'Not sure', unsureOn: 'Marked as not sure',
+    unsureTip: 'Not sure? Think of the last time this really happened, or what someone close to you would say. Pick the honest score, not the nice one. Your not-sure statements are listed in the result so you can ask someone who knows you.',
+    campDone: 'Camp complete', campDoneText: 'This camp\'s score stays hidden for now so it does not sway your next answers. You will see it in the final result.',
+    talkTitle: 'To talk about with the people playing with you', exit: 'Exit', exitConfirm: 'Return to the menu? Your answers are saved on this device.',
+    resume: 'Continue where I stopped', restart: 'Start over', restartConfirm: 'Your current answers will be cleared (saved results stay). Confirm?', yes: 'Yes', no: 'No',
+    resultsTitle: 'Your result', stageWord: 'Stage', score: 'Score', range: 'Range',
+    notDiagnosis: 'These stages guide growth. They are not a verdict on your worth and not a clinical diagnosis.',
+    tallyTitle: 'Your stages at a glance', priority: 'Growth areas to start with', priorityNone: 'You are at the Adult stage in every area. Keep practising and review yourself from time to time.',
+    strongest: 'Strongest area',
+    chartTitle: 'Maturity ladder across the six areas', chartHow: 'Each row is an area. The four equal sections are the stages, and the numbers under them are the score where each stage begins. The marker sits in the cell of your exact score.',
+    themeLabel: 'Background', themeNames: { light: 'White', soft: 'Soft', dark: 'Dark' }, tableView: 'Table view', colArea: 'Area', colScore: 'Score', colRange: 'Possible range', colGap: 'Stage gap', startTalk: 'Start talking here, where your stages differ most', colStage: 'Stage', colPrev: 'Previous', colChange: 'Change',
+    prevLegend: 'Previous attempt', youName: 'Me', sameNote: 'A score that falls exactly on the start of a stage counts in the higher stage.',
+    planTitle: 'Growth plan', planNote: 'General suggestions and free links, chosen by me and not part of the inventory text. If pain is heavy or lasting, talk to a professional.',
+    steps: 'Steps to start with', links: 'Helpful links', openLink: 'Opens in a new tab',
+    unsureTitle: 'Statements you were not sure about', unsureText: 'Ask someone close to you about these. Their view may show what you cannot see.', unsureNone: 'You did not mark any statement as not sure.',
+    actions: 'Save and share', pdf: 'Download PDF', print: 'Print', pdfBusy: 'Preparing the file...', pdfDone: 'File ready', pdfFail: 'Could not prepare the file. Try printing from your browser.',
+    copyCode: 'Copy my result link', copied: 'Copied', copyFail: 'Could not copy. Select the text and copy it by hand.',
+    whatsapp: 'Send the plan by WhatsApp', remind: 'Remind me to retake it', remindNote: 'The reminder is set 90 days ahead. That is my suggestion, not part of the inventory.',
+    retake: 'Retake', history: 'My attempts', historyEmpty: 'Every test you finish on this device is saved here so you can compare progress.', savedOn: 'Saved on',
+    clearHistory: 'Clear attempts', exportTitle: 'Move your progress to another device', exportCopy: 'Copy progress code', importPaste: 'Paste a progress code here', importBtn: 'Import', importOk: 'Progress imported', importBad: 'That code is not valid',
+    compareTitle: 'Compare with friends', compareNote: 'Paste a friend\'s result link or code to show it next to yours. A code holds six numbers only, no answers and no name.',
+    compareLabel: 'Friend\'s name', comparePaste: 'Result link or code', compareAdd: 'Add', compareBad: 'That code is not valid', compareFull: 'Up to 2 people can be shown', remove: 'Remove',
+    friend: 'Friend', mine: 'My result',
+    groupTitle: 'Playing as a couple', groupPrivacy: 'Your answers stay with you. The group sees only your name and your progress through the camps. Your scores are shown to no one unless you press the share button yourself.',
+    nickLabel: 'Your name in the game', nickPh: 'A short name', createRoom: 'Create a room', joinRoom: 'Join', roomCode: 'Room code', roomCodePh: 'Paste the code or link',
+    connecting: 'Connecting...', connected: 'Connected', roomFail: 'Could not reach the room. Check your internet and try again.',
+    roomUnavailableArtifact: 'Live rooms here work only for people invited to this page with an account. You can play alone and compare results with a result link.',
+    inviteTitle: 'Invite your friends', inviteText: 'Send the link to your partner. Each of you plays on your own device at your own pace. The room fits two people.',
+    copyInvite: 'Copy invite link', copyCodeOnly: 'Copy code', whatsappInvite: 'Invite by WhatsApp', leave: 'Leave room', members: 'Players', you: 'You',
+    inCamp: 'At camp', finished: 'Finished', waiting: 'Not started', roomFull: 'The room fits two people only, and more have joined.',
+    shareToGroup: 'Share my scores with the group', shareOn: 'Your scores are visible to the group', shareOff: 'Your scores are hidden from the group', shareHint: 'Only 6 numbers are sent (one score per area). You can stop sharing at any time.',
+    pendingTitle: 'Not shared yet', groupChart: 'Group results', groupTalk: 'Questions to talk about together', revealNow: 'Show what has arrived so far',
+    langLink: 'العربية', langHref: 'index.html',
+    prevAttempt: 'Compare with the previous attempt', savedLocal: 'Your result was saved on this device.', storageOff: 'Storage is unavailable in this browser. Copy a progress code if you want to keep your result.',
+    reportTitle: 'Emotional Maturity Journey report', reportFoot: 'Personal report. A guide for growth, not a diagnosis.', page: 'Page', dateWord: 'Date', nameWord: 'Name',
+    levelsTitle: 'What each stage means', assumptions: 'Notes on how this is calculated',
+    assumptionsText: [
+      'An area score is the sum of your answers (1 to 4) to that area\'s statements.',
+      'Stage boundaries come from the inventory\'s results chart. A score exactly at the start of a stage counts in that stage.',
+      'In area 6 the chart starts at 9 while the lowest possible score is 10 (10 statements). This changes no stage.'
+    ],
+    footNote: 'Statements are reworded from the document supplied by the page owner.',
+    close: 'Close', loading: 'Loading...', toastRoomJoined: 'You joined the room', youAre: 'You',
+    areaShort: 'Area', sureNote: 'Not sure'
+  },
+  levels: [
+    { name: 'Emotionally infantile', short: 'Infant',
+      text: 'Like a baby, I think more about being cared for than about caring for others. It is hard for me to describe what I feel in healthy ways, and I rarely step into other people\'s emotional world. I am driven by wanting satisfaction right now, and I may use people to meet my needs without noticing how my behaviour affects or hurts them. Others may see me as self-absorbed and not very sensitive.' },
+    { name: 'Emotionally childlike', short: 'Child',
+      text: 'Like a child, when things go my way I feel satisfied and seem well adjusted, but frustration or pressure upsets me quickly. I read disagreement as a personal attack and I am easily hurt. When things do not go my way I complain, withdraw, use sarcasm or manipulate, and sometimes criticise and attack. Calm conversations where I say what I want lovingly and maturely are hard for me.' },
+    { name: 'Emotionally adolescent', short: 'Adolescent',
+      text: 'Like a teenager, I know how I should behave to fit into the adult world, but criticism makes me feel threatened inside and I get defensive fast. Without noticing, I keep a record of what I have done for others so I can expect the same back. In conflict I may admit some fault while showing that the other person is more at fault. Because I am busy protecting myself, it is hard to hear another person\'s pain or needs without my mind turning back to myself.' },
+    { name: 'Emotionally mature adult', short: 'Adult',
+      text: 'I can respect and love people without needing to change, judge or control them, and I do not expect anyone to be perfect or to meet all my needs. I can state my beliefs calmly to people who disagree. I take responsibility only for my own thoughts, feelings, goals and actions, I do not slide into victim thinking, self-pity or blame under pressure, and I can set my boundaries and say them clearly. I am deeply in touch with my real feelings, I can enter other people\'s world, and I hold a quiet conviction of my worth that needs no proving.' }
+  ],
+  areas: [
+    { name: 'Look deeper than the surface', short: 'Self-knowledge',
+      blurb: 'How well you know what is going on beneath the surface: your feelings, the hidden parts of you, your anger, and who you let see them.',
+      talk: ['Which feeling is easiest for you to name, and which is hardest?', 'Who in your life gets to see the parts of you that you rarely show?'],
+      start: ['Three times a day, pause and name one feeling in one word. A feelings list helps when words are hard to find.', 'Write for about 10 minutes about something that bothers you, for yourself only, without editing.'],
+      next: ['This week, tell one safe person about a feeling you usually keep to yourself.', 'When anger shows up, ask what it is protecting: a need, a hurt or a fear. Then decide what to do with it.'],
+      keep: ['Keep a weekly time alone for reflection and notice what you avoid looking at.', 'Ask one close person what they see in you that you might be missing.'] },
+    { name: 'Break the grip of the past', short: 'Past and family',
+      blurb: 'How much your family history and your past still run your reactions, and how you make peace with them.',
+      talk: ['Which habit from your family are you glad you kept, and which are you working to change?', 'Which event from your past shaped you the most?'],
+      start: ['Draw a simple family tree (a genogram) over three generations and mark patterns you notice: anger, silence, secrets, money habits.', 'Pick one big event you never talked about (a loss, a failure, a move) and tell a trusted person or a counsellor.'],
+      next: ['Choose one old family way of handling conflict that you still use, and try a direct, respectful alternative this week.', 'Write a thank-you letter about one hard experience and what it built in you.'],
+      keep: ['Notice the moments you want approval and ask: what would I do if nobody would ever know?', 'Share your story with someone younger or newer to the journey. Saying it aloud makes it lighter.'] },
+    { name: 'Live with humility and openness', short: 'Humility',
+      blurb: 'How you handle being wrong, being criticised and being close to people.',
+      talk: ['When did you last say "I was wrong"? How did it feel?', 'How do you usually react to criticism, and how would the person who knows you best describe it?'],
+      start: ['Next time you are wrong, say it in one sentence with no "but": "I was wrong, and I am sorry."', 'Ask one person: "What is one thing I do that hurts or annoys you?" and answer only with "thank you".'],
+      next: ['When criticised, pause, breathe, and repeat back what you heard before you answer.', 'When you catch yourself judging someone, ask what pain or story you do not know about them.'],
+      keep: ['Ask for feedback regularly and show people what you changed because of it.', 'Share one of your own failures so others feel safe sharing theirs.'] },
+    { name: 'Accept your limits', short: 'Limits',
+      blurb: 'How well you know what you can carry, and when to stop, rest and say no.',
+      talk: ['What are you carrying right now that you could put down?', 'When was your last "no", and what did it protect or cost?'],
+      start: ['Write down what you are carrying. Mark one thing you can drop, hand over or postpone.', 'Practise a polite "no" this week: "I can\'t take that on right now."'],
+      next: ['Before helping, ask: is this their load to carry, or mine to share? Offer help without taking over.', 'Put rest in your calendar like an appointment, and learn your early signs that the tank is low.'],
+      keep: ['Review your commitments monthly and keep a balance between work, rest and play.', 'Respecting your own limits helps the people around you set theirs.'] },
+    { name: 'Face loss and grief', short: 'Loss and grief',
+      blurb: 'How you face loss and disappointment instead of covering them up.',
+      talk: ['Which loss have you not given enough time to?', 'What is it like when someone sits with your sadness without trying to fix it?'],
+      start: ['Name one loss or disappointment you have been skipping over, aloud or on paper.', 'Give yourself a short, regular time to feel it (sit, cry, write) instead of staying busy.'],
+      next: ['Tell someone "I am sad about this" without adding "but it is fine".', 'Ask what lies under the sadness: a need, a hope, a relationship you miss.'],
+      keep: ['Stay present with a grieving person without fixing or hurrying them.', 'Mark important losses with a small ritual: a letter, a visit, a candle.'] },
+    { name: 'Make empathy your model for love', short: 'Empathy',
+      blurb: 'How well you step into another person\'s world and love them as they are.',
+      talk: ['When did someone last make you feel truly heard?', 'Whose world would you like to understand better?'],
+      start: ['In your next conversation, listen without planning your answer, then repeat back what you heard.', 'Ask "What is this like for you?" and wait.'],
+      next: ['Try "I" statements: "I felt hurt when..." instead of "You always...".', 'When you assume the worst about someone, check it with them kindly.'],
+      keep: ['Build one friendship with someone different from you in background, culture or education.', 'Mourn with those who mourn and celebrate with those who celebrate, and show up for both.'] }
+  ],
+  questions: [
+    ['It is easy for me to identify what I am feeling.',
+     'I am willing to explore the unknown or unacceptable parts of myself and work to change them.',
+     'I enjoy time alone for reflection or meditation.',
+     'I can openly share my feelings: my joy, my pain, my desires and others.',
+     'I can feel anger, express it, and handle it in a way that helps me and the people around me grow.',
+     'I admit to myself, and honestly share with a few close people, my deep hidden feelings, beliefs, doubts, conflicts, pains and wounds.'],
+    ['I resolve conflict clearly, directly and respectfully, not the way I learned in my family: sarcasm, hurtful words, avoiding, letting tension build until it explodes, or talking to a third person instead of the one involved.',
+     'When major events happen in my life I usually ask for help and do not let them pass: a death, a relationship, a failed marriage or divorce, illness, a crisis of faith, failure in study or work, a big money problem, moving to a new country.',
+     'I can look back and thank God for my past experiences and see how He used them to shape the unique person I am today.',
+     'Looking at my family history, I can see that some repeated patterns passed down the generations reached me: personality flaws such as lying, suspicion or keeping secrets, inherited ways of handling feelings, money and grief, and unhealthy ways of treating people such as violence, avoidance, competition or gossip.',
+     'I do not always need other people\'s approval to feel okay.',
+     'I feel that my past is mine and that I am in charge of it; I feel no shame about it and I do not blame others for it.'],
+    ['I usually admit when I am wrong and ask others for forgiveness.',
+     'I can speak freely about my weaknesses, my failures and my mistakes.',
+     'Others usually describe me as close, emotionally available and transparent.',
+     'People close to me say I am not easily hurt or offended.',
+     'I am steadily willing to listen to criticism and constructive comments and learn from them.',
+     'I rarely judge or criticise others.',
+     'Others say I am slow to speak, quick to listen, and good at seeing things from their point of view.'],
+    ['No one has ever accused me of "trying to do everything" or "carrying more than I can handle".',
+     'I can say "no" to demands and opportunities so that I do not overextend myself.',
+     'I know the situations where I am useful and helpful and the situations where I would be a burden instead.',
+     'It is easy for me to tell when I should help someone with their load and when I should let them carry it themselves.',
+     'I know the limits of my emotional, relational, physical and spiritual capacity, so I sometimes step back to rest and refill the tank.',
+     'People close to me say I keep a healthy balance between work and play.'],
+    ['I clearly admit when I experience a loss or a disappointment.',
+     'When I experience frustration or loss I acknowledge my feelings and do not pretend everything is fine.',
+     'I spend time mourning what I have lost.',
+     'People in pain and grief often seek me out, because they see I am comfortable with grief and loss in my own life and do not deny it.',
+     'I can cry, feel sad or low, and explore the reasons underneath.'],
+    ['I regularly enter other people\'s world and feelings, connect with them deeply, and spend time trying to see life from their side.',
+     'People close to me consider me a responsive listener.',
+     'I have a healthy sense of my identity: who I am, where I come from, my values, and what I love and hate.',
+     'I am able to accept myself as I am.',
+     'I can form deep friendships with people from different backgrounds, cultures, nationalities, and educational and social levels.',
+     'People close to me say I mourn with those who mourn and rejoice with those who rejoice.',
+     'I accept it when others correct my hurtful assumptions about them, and I make that easy for them.',
+     'When I confront someone who hurt me, I speak with "I" statements about how I feel more than with accusing words like "you" or "they", and I talk about my feelings about what happened more than about the event itself.',
+     'I rarely rush to judge others; I tend to promote peace and reconciliation.',
+     'People describe me as someone who makes loving others well a priority in his or her life.']
+  ]
+}
+};
+
+/* Links (all opened and checked on 2026-12-10; all in English). Keyed by area number. */
+var LINKS = {
+  1: [
+    { u: 'https://www.cnvc.org/store/feelings-and-needs-inventory', src: 'Center for Nonviolent Communication', ar: 'قائمة المشاعر والحاجات', en: 'Feelings and needs inventory' },
+    { u: 'https://ggia.berkeley.edu/practice/expressive_writing', src: 'Greater Good in Action', ar: 'الكتابة التعبيرية', en: 'Expressive writing' },
+    { u: 'https://ggia.berkeley.edu/practice/body_scan_meditation', src: 'Greater Good in Action', ar: 'تأمل مسح الجسد', en: 'Body scan meditation' }
+  ],
+  2: [
+    { u: 'https://psychcentral.com/pro/genograms-what-they-are-how-to-do-them', src: 'Psych Central', ar: 'الجينوغرام: ما هو وكيف تعمله', en: 'Genograms: what they are and how to do them' },
+    { u: 'https://ggia.berkeley.edu/practice/gratitude_letter', src: 'Greater Good in Action', ar: 'رسالة الامتنان', en: 'Gratitude letter' },
+    { u: 'https://www.helpguide.org/relationships/communication/conflict-resolution-skills', src: 'HelpGuide', ar: 'مهارات حل الخلافات', en: 'Conflict resolution skills' }
+  ],
+  3: [
+    { u: 'https://greatergood.berkeley.edu/topic/forgiveness/definition', src: 'Greater Good Magazine', ar: 'ما هو التسامح', en: 'What is forgiveness' },
+    { u: 'https://ggia.berkeley.edu/practice/active_listening', src: 'Greater Good in Action', ar: 'الإصغاء الفعّال', en: 'Active listening' },
+    { u: 'https://www.helpguide.org/relationships/communication/effective-communication', src: 'HelpGuide', ar: 'التواصل الفعّال', en: 'Effective communication' }
+  ],
+  4: [
+    { u: 'https://www.helpguide.org/relationships/social-support/setting-healthy-boundaries-in-relationships', src: 'HelpGuide', ar: 'وضع حدود صحية في العلاقات', en: 'Setting healthy boundaries in relationships' },
+    { u: 'https://www.helpguide.org/mental-health/stress/stress-management', src: 'HelpGuide', ar: 'إدارة الضغط النفسي', en: 'Stress management' },
+    { u: 'https://www.nhs.uk/every-mind-matters/', src: 'NHS', ar: 'نصائح يومية للصحة النفسية', en: 'Every Mind Matters' }
+  ],
+  5: [
+    { u: 'https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/grief-bereavement-loss/', src: 'NHS', ar: 'الدعم عند الحزن والفقد', en: 'Get help with grief after bereavement or loss' },
+    { u: 'https://www.helpguide.org/mental-health/grief/coping-with-grief-and-loss', src: 'HelpGuide', ar: 'التعامل مع الحزن والخسارة', en: 'Coping with grief and loss' },
+    { u: 'https://www.apa.org/topics/grief', src: 'American Psychological Association', ar: 'الحزن (الجمعية الأمريكية لعلم النفس)', en: 'Grief' }
+  ],
+  6: [
+    { u: 'https://greatergood.berkeley.edu/topic/empathy/definition', src: 'Greater Good Magazine', ar: 'ما هو التعاطف', en: 'What is empathy' },
+    { u: 'https://ggia.berkeley.edu/practice/active_listening', src: 'Greater Good in Action', ar: 'الإصغاء الفعّال', en: 'Active listening' },
+    { u: 'https://ggia.berkeley.edu/practice/self_compassion_break', src: 'Greater Good in Action', ar: 'استراحة الرفق بالنفس', en: 'Self-compassion break' }
+  ]
+};
+var GENERAL_LINKS = [
+  { u: 'https://www.who.int/publications/i/item/9789240003927', src: 'World Health Organization', ar: 'دليل «ما يهم فعله في أوقات الضغط»', en: 'Doing What Matters in Times of Stress' },
+  { u: 'https://www.apa.org/topics/emotional-intelligence', src: 'American Psychological Association', ar: 'الذكاء العاطفي', en: 'Emotional intelligence' },
+  { u: 'https://self-compassion.org/self-compassion-practices/', src: 'Self-Compassion (Kristin Neff)', ar: 'تمارين الرفق بالنفس', en: 'Self-compassion practices' }
+];
+if (typeof module !== 'undefined') module.exports = { CONTENT: CONTENT, LINKS: LINKS, GENERAL_LINKS: GENERAL_LINKS };
+
+</script>
+<script>
+/* Emotional Maturity Journey: UI, game flow, results, group play, report.
+   Runs the same way on claude.ai (artifact: live rooms through the `room` capability)
+   and on GitHub Pages (live rooms through an encrypted public relay). */
+(function () {
+  'use strict';
+  var LANG = window.__LANG__, D = CONTENT[LANG], U = D.ui, RTL = LANG === 'ar';
+  var ICONS = window.__ICONS__ || {}, CFG = window.__CFG__ || {};
+  var A = EJ.AREAS;
+  var IN_ARTIFACT = !!(window.claude && typeof window.claude.use === 'function');
+  var RELAY = 'https://ntfy.sh/';
+  var PAL = ['#3943D0', '#C2410C', '#0F766E', '#A21CAF'];
+  var LS_KEY = 'emj.v1';
+
+  /* ---------- helpers ---------- */
+  function $(s, r) { return (r || document).querySelector(s); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function ic(n, cls) { return '<span class="ic ' + (cls || '') + '" aria-hidden="true">' + (ICONS[n] || '') + '<\/span>'; }
+  function fmtDate(t) { try { return new Date(t).toLocaleDateString(RTL ? 'ar-IQ-u-nu-latn' : 'en-GB', { year: 'numeric', month: 'short', day: 'numeric' }); } catch (e) { return new Date(t).toISOString().slice(0, 10); } }
+  function bidi(s) { return '<bdi>' + esc(s) + '<\/bdi>'; }
+  function rid() { return EJ.newRoomCode() + EJ.newRoomCode().slice(0, 4); }
+  var toastT;
+  function toast(msg) {
+    var old = $('.toast'); if (old) old.remove();
+    var el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role', 'status'); el.textContent = msg; document.body.appendChild(el);
+    clearTimeout(toastT); toastT = setTimeout(function () { el.remove(); }, 2600);
+  }
+  function copyText(text) {
+    return new Promise(function (res) {
+      function fallback() {
+        try { var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); var ok = document.execCommand('copy'); ta.remove(); res(ok); } catch (e) { res(false); }
+      }
+      try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { res(true); }, fallback); else fallback(); } catch (e) { fallback(); }
+    });
+  }
+  function copyWithToast(text) { copyText(text).then(function (ok) { toast(ok ? U.copied : U.copyFail); }); }
+  function withTimeout(p, ms) { return Promise.race([p, new Promise(function (_, rej) { setTimeout(function () { rej(new Error('timeout')); }, ms); })]); }
+
+  /* ---------- questions ---------- */
+  var QS = [], CH_START = [];
+  A.forEach(function (a, ai) {
+    CH_START.push(QS.length);
+    D.questions[ai].forEach(function (t, j) { QS.push({ a: ai, j: j, g: QS.length, t: t }); });
+  });
+  if (QS.length !== EJ.TOTAL) throw new Error('statement count mismatch');
+
+  /* ---------- state + storage ---------- */
+  var S = {
+    screen: 'home', ch: 0, q: 0, answers: new Array(40).fill(0), unsure: new Array(40).fill(false),
+    nick: '', history: [], codes: [], shareOn: false, viewIdx: -1, tip: false, confirm: '', joinCode: '', pending: 0, busy: ''
+  };
+  var storageOff = false;
+  function sanitizeHistory(h) {
+    var out = [];
+    (Array.isArray(h) ? h : []).forEach(function (e) {
+      if (e && typeof e.t === 'number' && EJ.validScores(e.s)) out.push({ t: e.t, s: e.s.slice(), u: Array.isArray(e.u) ? e.u.filter(function (x) { return x >= 0 && x < 40 && x % 1 === 0; }).slice(0, 40) : [] });
+    });
+    out.sort(function (a, b) { return a.t - b.t; });
+    return out.slice(-30);
+  }
+  function load() {
+    try {
+      var r = JSON.parse(localStorage.getItem(LS_KEY) || 'null');
+      if (!r) return;
+      if (Array.isArray(r.answers) && r.answers.length === 40) S.answers = r.answers.map(function (v) { return v >= 1 && v <= 4 ? v | 0 : 0; });
+      if (Array.isArray(r.unsure) && r.unsure.length === 40) S.unsure = r.unsure.map(function (v) { return !!v; });
+      S.nick = String(r.nick || '').slice(0, 16);
+      S.history = sanitizeHistory(r.history);
+      S.codes = (Array.isArray(r.codes) ? r.codes : []).filter(function (c) { return c && EJ.validScores(c.s); }).map(function (c) { return { label: String(c.label || '').slice(0, 16), s: c.s.slice() }; }).slice(0, 1);
+      S.ch = Math.max(0, Math.min(5, r.ch | 0)); S.q = Math.max(0, r.q | 0);
+    } catch (e) { storageOff = true; }
+  }
+  function save() {
+    try { localStorage.setItem(LS_KEY, JSON.stringify({ answers: S.answers, unsure: S.unsure, nick: S.nick, history: S.history, codes: S.codes, ch: S.ch, q: S.q })); } catch (e) { storageOff = true; }
+  }
+  function answeredCount() { return S.answers.filter(function (v) { return v > 0; }).length; }
+  function curEntry() { return S.history[S.viewIdx] || null; }
+  function prevEntry() { return S.viewIdx > 0 ? S.history[S.viewIdx - 1] : null; }
+
+  /* ---------- group (live rooms) ---------- */
+  var G = { on: false, status: 'idle', kind: null, code: null, id: rid(), t: 0, peers: {}, err: '', net: null, timers: [], dirty: false, sendT: 0 };
+  function cleanPeer(o) {
+    if (!o || typeof o !== 'object' || o.v !== 1) return null;
+    var id = String(o.id || '').slice(0, 24); if (!/^[0-9a-z]{6,24}$/.test(id)) return null;
+    var nick = String(o.nick || '').replace(/[\u0000-\u001f​-‏‪-‮⁦-⁩]/g, '').trim().slice(0, 16) || '?';
+    var s = (o.s && EJ.validScores(o.s)) ? o.s.slice() : null;
+    return { id: id, nick: nick, t: +o.t || 0, ch: Math.max(0, Math.min(6, o.ch | 0)), q: Math.max(0, Math.min(40, o.q | 0)), done: !!o.done, sh: !!o.sh && !!s, s: s };
+  }
+  function myState() {
+    var e = curEntry(), sh = !!(S.shareOn && e);
+    return { v: 1, id: G.id, nick: S.nick || U.friend, t: G.t, ch: S.screen === 'results' || S.screen === 'camp' && S.ch >= 5 ? 6 : Math.min(5, S.ch), q: answeredCount(), done: S.screen === 'results', sh: sh, s: sh ? e.s : null };
+  }
+  function members() {
+    var all = [myState()]; Object.keys(G.peers).forEach(function (k) { all.push(G.peers[k]); });
+    all.sort(function (a, b) { return (a.t - b.t) || (a.id < b.id ? -1 : 1); });
+    var seen = {}, uniq = all.filter(function (m) { if (seen[m.id]) return false; seen[m.id] = 1; return true; });
+    var top = uniq.slice(0, 2);
+    if (!top.some(function (m) { return m.id === G.id; })) { top = uniq.slice(0, 1); top.push(myState()); }
+    top.forEach(function (m) { m.you = (m.id === G.id); });
+    return top;
+  }
+  function b64(u8) { var s = ''; for (var i = 0; i < u8.length; i++) s += String.fromCharCode(u8[i]); return btoa(s); }
+  function unb64(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  function deriveKeys(code) {
+    var enc = new TextEncoder();
+    function h(s) { return crypto.subtle.digest('SHA-256', enc.encode(s)).then(function (b) { return new Uint8Array(b); }); }
+    return Promise.all([h('eg-topic:' + code), h('eg-key:' + code)]).then(function (r) {
+      var topic = 'eg' + Array.prototype.map.call(r[0].slice(0, 12), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+      return crypto.subtle.importKey('raw', r[1], 'AES-GCM', false, ['encrypt', 'decrypt']).then(function (key) { return { topic: topic, key: key }; });
+    });
+  }
+  function encryptObj(key, obj) {
+    var iv = crypto.getRandomValues(new Uint8Array(12));
+    return crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, new TextEncoder().encode(JSON.stringify(obj))).then(function (ct) {
+      var c = new Uint8Array(ct), all = new Uint8Array(12 + c.length); all.set(iv); all.set(c, 12); return b64(all);
+    });
+  }
+  function decryptObj(key, s) {
+    var all = unb64(s); if (all.length < 29) return Promise.resolve(null);
+    return crypto.subtle.decrypt({ name: 'AES-GCM', iv: all.slice(0, 12) }, key, all.slice(12)).then(function (pt) { return JSON.parse(new TextDecoder().decode(pt)); });
+  }
+  function connectRoomCapability(code) {
+    return withTimeout(window.claude.use('room'), 9000).then(function (rm) {
+      if (!rm) throw new Error('unavailable');
+      return withTimeout(rm.join('eg-' + code), 9000).then(function (nr) {
+        nr.onPeers(function (ch) {
+          var o = {};
+          ch.peers.forEach(function (p) { if (p.isMe || p.kind !== 'viewer') return; var c = cleanPeer(p.presence); if (c) o[p.peer] = c; });
+          G.peers = o; liveRefresh();
+        });
+        G.kind = 'room';
+        G.net = { push: function (st) { return nr.presence(st); }, leave: function () { return nr.leave(); } };
+      });
+    });
+  }
+  function connectRelay(code) {
+    if (!(window.crypto && crypto.subtle) || typeof EventSource === 'undefined') return Promise.reject(new Error('unsupported'));
+    return deriveKeys(code).then(function (k) {
+      return new Promise(function (resolve, reject) {
+        var es = new EventSource(RELAY + k.topic + '/sse?since=6m'), opened = false;
+        var to = setTimeout(function () { if (!opened) { es.close(); reject(new Error('timeout')); } }, 12000);
+        es.onopen = function () { if (!opened) { opened = true; clearTimeout(to); G.kind = 'relay'; resolve(); } G.status = 'on'; liveRefresh(); };
+        es.onerror = function () { if (!opened) { clearTimeout(to); es.close(); reject(new Error('relay')); } else { G.status = 'reconnecting'; liveRefresh(); } };
+        es.onmessage = function (e) {
+          var d; try { d = JSON.parse(e.data); } catch (x) { return; }
+          if (!d || d.event !== 'message' || !d.message) return;
+          decryptObj(k.key, d.message).then(function (obj) {
+            if (!obj || obj.id === G.id) return;
+            if (obj.bye) { delete G.peers[String(obj.id)]; } else { var c = cleanPeer(obj); if (c) { c.seen = Date.now(); G.peers[c.id] = c; } }
+            liveRefresh();
+          }).catch(function () { });
+        };
+        G.net = {
+          push: function (st) { return encryptObj(k.key, st).then(function (p) { return fetch(RELAY + k.topic, { method: 'POST', body: p }).then(function (r) { if (r.status === 429) G.err = 'rate'; }); }); },
+          leave: function () { es.close(); return encryptObj(k.key, { id: G.id, bye: 1 }).then(function (p) { return fetch(RELAY + k.topic, { method: 'POST', body: p, keepalive: true }); }).catch(function () { }); }
+        };
+      });
+    });
+  }
+  function joinGroup(code) {
+    G.status = 'connecting'; G.code = code; G.err = ''; G.t = Date.now(); G.peers = {}; render();
+    var p = IN_ARTIFACT ? connectRoomCapability(code) : connectRelay(code);
+    return p.then(function () {
+      G.on = true; G.status = 'on'; pushNow();
+      if (G.kind === 'relay') {
+        G.timers.push(setInterval(function () { if (!document.hidden) pushNow(); }, 60000));
+        G.timers.push(setInterval(function () {
+          var cut = Date.now() - 240000, ch = false;
+          Object.keys(G.peers).forEach(function (k) { if (G.peers[k].seen && G.peers[k].seen < cut) { delete G.peers[k]; ch = true; } });
+          if (ch) liveRefresh();
+        }, 30000));
+      }
+      try { history.replaceState(null, '', '#room-' + code); } catch (e) { try { location.hash = 'room-' + code; } catch (e2) { } }
+      toast(U.toastRoomJoined); render();
+    }).catch(function (err) {
+      G.on = false; G.status = 'error'; G.net = null; G.err = (IN_ARTIFACT && String(err && err.message) === 'unavailable') ? U.roomUnavailableArtifact : U.roomFail; render();
+    });
+  }
+  function leaveGroup() {
+    if (G.net) { try { G.net.leave(); } catch (e) { } }
+    G.timers.forEach(clearInterval); G.timers = []; G.on = false; G.status = 'idle'; G.net = null; G.peers = {}; G.code = null; S.shareOn = false;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { }
+    render();
+  }
+  function pushNow() { if (G.net) { try { Promise.resolve(G.net.push(myState())).catch(function () { }); } catch (e) { } } }
+  function schedulePush(force) {
+    if (!G.on || !G.net) return;
+    if (G.kind === 'room') { pushNow(); return; }
+    if (force) { clearTimeout(G.sendT); G.sendT = setTimeout(pushNow, 500); }
+  }
+
+  /* ---------- markers, ladder chart ---------- */
+  function colorOf(slot, resolved) { return resolved ? PAL[slot] : 'var(--p' + slot + ')'; }
+  function shapeSvg(slot, hollow, resolved) {
+    var c = colorOf(slot, resolved), f = hollow ? 'none' : c, st = hollow ? 'stroke="var(--ink2)" stroke-width="2" stroke-dasharray="3 2"' : 'stroke="#fff" stroke-width="1.5"';
+    if (hollow && resolved) st = 'stroke="#504A86" stroke-width="2" stroke-dasharray="3 2"';
+    var sh;
+    if (slot === 0) sh = '<circle cx="8" cy="8" r="6" fill="' + f + '" ' + st + '/>';
+    else if (slot === 1) sh = '<rect x="2.5" y="2.5" width="11" height="11" rx="1.5" fill="' + f + '" ' + st + '/>';
+    else if (slot === 2) sh = '<polygon points="8,1.8 14.6,13.6 1.4,13.6" fill="' + f + '" ' + st + ' stroke-linejoin="round"/>';
+    else sh = '<polygon points="8,1.2 14.8,8 8,14.8 1.2,8" fill="' + f + '" ' + st + ' stroke-linejoin="round"/>';
+    return '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">' + sh + '<\/svg>';
+  }
+  function swatch(slot, hollow, resolved) { return '<span class="mk-sw">' + shapeSvg(slot, hollow, resolved) + '<\/span>'; }
+  function ladderHTML(list, prevScores, o) {
+    o = o || {}; var res = !!o.resolved;
+    var lanes = list.length + (prevScores ? 1 : 0), single = list.length === 1;
+    var h = '<div class="ladder">';
+    h += '<div class="legend">' + list.map(function (p) { return '<span>' + swatch(p.slot, false, res) + bidi(p.name) + '<\/span>'; }).join('') +
+      (prevScores ? '<span>' + swatch(0, true, res) + esc(U.prevLegend) + '<\/span>' : '') + '<\/div>';
+    h += '<div class="lhdr" aria-hidden="true">' + D.levels.map(function (l) { return '<span>' + esc(l.short) + '<\/span>'; }).join('') + '<\/div>';
+    A.forEach(function (a, i) {
+      var sum = single ? (list[0].scores[i] + '/' + EJ.maxOf(a) + ' · ' + D.levels[EJ.levelOf(a, list[0].scores[i])].short) : (EJ.minOf(a) + ' to ' + EJ.maxOf(a));
+      if (!single && RTL) sum = EJ.minOf(a) + ' - ' + EJ.maxOf(a);
+      h += '<div class="lrow"><div class="lhead"><span>' + a.id + '. ' + esc(D.areas[i].short) + '<\/span><small class="ltr">' + esc(sum) + '<\/small><\/div>';
+      h += '<div class="lanes" style="--lanes:' + lanes + '"><div class="bands"><i><\/i><i><\/i><i><\/i><i><\/i><\/div>';
+      function mark(k, score, slot, hollow, name) {
+        var f = EJ.pos(a, score), x = (f * 100).toFixed(2), L = EJ.levelOf(a, score);
+        var title = name + ': ' + score + '/' + EJ.maxOf(a) + ' (' + D.levels[L].short + ')';
+        var side = f < 0.78 ? 'inset-inline-start:calc(' + x + '% + 11px)' : 'inset-inline-end:calc(' + (100 - f * 100).toFixed(2) + '% + 11px)';
+        return '<span class="mk" style="--k:' + k + ';inset-inline-start:' + x + '%" title="' + esc(title) + '">' + shapeSvg(slot, hollow, res) + '<\/span><span class="mv" style="--k:' + k + ';' + side + '">' + score + '<\/span>';
+      }
+      list.forEach(function (p, k) { h += mark(k, p.scores[i], p.slot, false, p.name); });
+      if (prevScores) h += mark(list.length, prevScores[i], 0, true, U.prevLegend);
+      h += '<\/div><div class="ticks" aria-hidden="true">' + a.lo.map(function (v) { return '<span>' + v + '<\/span>'; }).join('') + '<em>' + EJ.maxOf(a) + '<\/em><\/div><\/div>';
+    });
+    return h + '<\/div>';
+  }
+  function tableHTML(list, prevScores) {
+    var multi = list.length > 1;
+    var h = '<div class="tblwrap"><table class="tbl"><thead><tr><th>' + esc(U.colArea) + '<\/th>';
+    list.forEach(function (p) { h += '<th>' + (multi ? bidi(p.name) + ' ' : '') + esc(U.colScore) + '<\/th>'; });
+    h += '<th>' + esc(U.colRange) + '<\/th><th>' + esc(U.colStage) + '<\/th>' + (list.length === 2 ? '<th>' + esc(U.colGap) + '<\/th>' : '');
+    if (prevScores && !multi) h += '<th>' + esc(U.colPrev) + '<\/th><th>' + esc(U.colChange) + '<\/th>';
+    h += '<\/tr><\/thead><tbody>';
+    A.forEach(function (a, i) {
+      h += '<tr><td>' + a.id + '. ' + esc(D.areas[i].short) + '<\/td>';
+      list.forEach(function (p) { h += '<td class="ltr-nums">' + p.scores[i] + '<\/td>'; });
+      h += '<td class="ltr-nums">' + EJ.minOf(a) + ' - ' + EJ.maxOf(a) + '<\/td><td>' + list.map(function (p) { return esc(D.levels[EJ.levelOf(a, p.scores[i])].short); }).join(' / ') + '<\/td>';
+      if (list.length === 2) { h += '<td class="ltr-nums">' + Math.abs(EJ.levelOf(a, list[0].scores[i]) - EJ.levelOf(a, list[1].scores[i])) + '<\/td>'; }
+      if (prevScores && !multi) { var d = list[0].scores[i] - prevScores[i]; h += '<td class="ltr-nums">' + prevScores[i] + '<\/td><td class="ltr-nums">' + (d > 0 ? '+' + d : d) + '<\/td>'; }
+      h += '<\/tr>';
+    });
+    return h + '<\/tbody><\/table><\/div>';
+  }
+  function chartPlayers(entry) {
+    var out = [], used;
+    if (G.on) {
+      var ms = members(); used = ms.length;
+      ms.forEach(function (m, i) {
+        if (m.you) out.push({ slot: i, name: U.youName, scores: entry.s, you: true });
+        else if (m.sh && m.s) out.push({ slot: i, name: m.nick, scores: m.s });
+      });
+    } else { used = 1; out.push({ slot: 0, name: S.nick || U.youName, scores: entry.s, you: true }); }
+    S.codes.forEach(function (c) { if (used < 2) { out.push({ slot: used, name: c.label || U.friend, scores: c.s }); used++; } });
+    out.sort(function (a, b) { return a.slot - b.slot; });
+    return out;
+  }
+
+  /* ---------- derived results ---------- */
+  function levelsOf(s) { return s.map(function (v, i) { return EJ.levelOf(A[i], v); }); }
+  function rel(s, i) { return (s[i] - EJ.minOf(A[i])) / (EJ.maxOf(A[i]) - EJ.minOf(A[i])); }
+  function priorityOrder(s) {
+    var L = levelsOf(s);
+    return A.map(function (a, i) { return i; }).sort(function (x, y) { return (L[x] - L[y]) || (rel(s, x) - rel(s, y)) || (x - y); });
+  }
+  function tier(L) { return L <= 1 ? 'start' : (L === 2 ? 'next' : 'keep'); }
+
+  /* ---------- screens ---------- */
+  function topBar() {
+    var other = CFG.otherUrl || U.langHref;
+    return '<div class="top"><div class="brandmark">' + ic('footprints') + '<span>' + esc(D.title) + '<\/span><\/div>' + themePicker() +
+      '<a class="langlink" href="' + esc(other) + '" ' + (CFG.otherUrl ? 'target="_blank" rel="noopener"' : '') + ' lang="' + (RTL ? 'en' : 'ar') + '">' + esc(U.langLink) + '<\/a><\/div>';
+  }
+  var THEMES = ['light', 'soft', 'dark'];
+  function curTheme() { var t = document.documentElement.getAttribute('data-theme'); return THEMES.indexOf(t) >= 0 ? t : 'light'; }
+  function themePicker() {
+    var cur = curTheme();
+    return '<div class="themes" role="group" aria-label="' + esc(U.themeLabel) + '">' + THEMES.map(function (t) {
+      return '<button class="tsw t-' + t + '" data-act="theme" data-t="' + t + '" aria-pressed="' + (t === cur) + '" aria-label="' + esc(U.themeNames[t]) + '" title="' + esc(U.themeNames[t]) + '"><\/button>';
+    }).join('') + '<\/div>';
+  }
+  function applyTheme(t, persist) {
+    document.documentElement.setAttribute('data-theme', t);
+    if (persist) { try { localStorage.setItem(LS_KEY + '.theme', t); } catch (e) { } }
+    var top = $('#top'); if (top) top.innerHTML = topBar();
+  }
+  function trailHTML(curCh, doneUpTo) {
+    return '<div class="trail" aria-hidden="true">' + A.map(function (a, i) {
+      var cls = i < doneUpTo ? 'done' : (i === curCh ? 'cur' : '');
+      return '<div class="stop"><span class="node ' + cls + '">' + ic(a.icon) + '<\/span><span class="lbl">' + esc(D.areas[i].short) + '<\/span><\/div>';
+    }).join('') + '<\/div>';
+  }
+  function roomBarHTML() {
+    if (!G.on && G.status !== 'reconnecting') return '';
+    var ms = members();
+    return '<div class="roombar" id="roombar-in">' + ic('users') + '<b class="code ltr" style="font-size:.95rem">' + esc(G.code) + '<\/b><div class="avs">' + ms.map(function (m, i) {
+      var st = m.done ? '✓' : (m.q > 0 ? (U.camp + ' ' + (Math.min(5, m.ch) + 1)) : '·');
+      return '<span class="av">' + swatch(i, false, false) + bidi(m.you ? U.you : m.nick) + ' <small class="muted">' + esc(st) + '<\/small><\/span>';
+    }).join('') + '<\/div><\/div>';
+  }
+  function homeHTML() {
+    var last = S.history[S.history.length - 1], started = answeredCount() > 0 && answeredCount() < 40;
+    var h = '<div class="hero"><h1>' + esc(D.title) + '<\/h1><p class="muted">' + esc(U.tagline) + '<\/p><\/div>';
+    h += '<div class="card tint stack"><div class="eyebrow">' + esc(U.camps) + '<\/div>' + trailHTML(-1, 0) + '<\/div>';
+    h += '<div class="stack">';
+    if (started) h += '<button class="btn block" data-act="resume">' + ic('footprints') + esc(U.resume) + '<\/button><button class="btn sec block" data-act="start">' + ic('rotate-ccw') + esc(U.restart) + '<\/button>';
+    else h += '<button class="btn block" data-act="start">' + ic('footprints') + esc(U.startSolo) + '<\/button>';
+    if (S.confirm === 'restart') h += '<div class="confirm" role="alert"><span class="grow">' + esc(U.restartConfirm) + '<\/span><button class="btn sm" data-act="restart-yes">' + esc(U.yes) + '<\/button><button class="btn sm ghost" data-act="confirm-no">' + esc(U.no) + '<\/button><\/div>';
+    h += '<button class="btn sec block" data-act="group">' + ic('users') + esc(U.startGroup) + '<\/button>';
+    h += '<\/div>';
+    if (last) {
+      S.viewIdx = S.viewIdx < 0 ? S.history.length - 1 : S.viewIdx;
+      h += '<div class="card raise row"><div class="grow"><div class="eyebrow">' + esc(U.lastResult) + '<\/div><div>' + esc(fmtDate(last.t)) + '<\/div><\/div><button class="btn sm" data-act="see-last">' + esc(U.seeResult) + '<\/button><\/div>';
+    }
+    h += foot();
+    return h;
+  }
+  function foot() {
+    return '<div class="foot small muted"><p>' + esc(U.footNote) + '<\/p>' + (storageOff ? '<p>' + esc(U.storageOff) + '<\/p>' : '') + '<\/div>';
+  }
+  function pledgeHTML() {
+    return '<div class="stack-lg"><h1>' + esc(U.pledgeTitle) + '<\/h1><ol class="pledge">' + U.pledge.map(function (t) { return '<li><span>' + esc(t) + '<\/span><\/li>'; }).join('') + '<\/ol>' +
+      '<div class="row"><button class="btn grow" data-act="pledge-ok">' + esc(U.ready) + '<\/button><button class="btn ghost" data-act="home">' + esc(U.exit) + '<\/button><\/div><\/div>';
+  }
+  function introHTML() {
+    var a = A[S.ch];
+    return '<div class="stack-lg">' + progHTML() + '<div class="card raise stack"><div class="row"><span class="aico">' + ic(a.icon) + '<\/span><div><div class="eyebrow">' + esc(U.camp) + ' ' + (S.ch + 1) + ' ' + esc(U.of) + ' 6<\/div><h2>' + esc(D.areas[S.ch].name) + '<\/h2><\/div><\/div>' +
+      '<p>' + esc(D.areas[S.ch].blurb) + '<\/p><\/div>' + '<div class="row"><button class="btn grow" data-act="begin">' + esc(U.begin) + '<\/button><button class="btn ghost" data-act="home">' + esc(U.exit) + '<\/button><\/div><\/div>';
+  }
+  function progHTML() {
+    var h = '<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="40" aria-valuenow="' + answeredCount() + '">';
+    A.forEach(function (a, i) {
+      var done = 0; for (var j = 0; j < a.n; j++) if (S.answers[CH_START[i] + j] > 0) done++;
+      h += '<i class="' + (i === S.ch ? 'cur' : '') + '"><b style="width:' + (done / a.n * 100) + '%"><\/b><\/i>';
+    });
+    return h + '<\/div>';
+  }
+  function questionHTML() {
+    var q = QS[CH_START[S.ch] + S.q], a = A[S.ch], g = q.g, val = S.answers[g];
+    var h = '<div class="stack">' + progHTML();
+    h += '<div class="row small muted"><span class="aico" style="flex-basis:32px;height:32px;border-radius:10px">' + ic(a.icon) + '<\/span><span class="grow">' + esc(U.camp) + ' ' + (S.ch + 1) + ' · ' + esc(D.areas[S.ch].short) + '<\/span><span class="ltr-nums">' + (S.q + 1) + ' / ' + a.n + '<\/span><\/div>';
+    h += '<div class="card raise qcard"><h2 class="qtext" id="qtext" tabindex="-1" style="font-weight:500">' + esc(q.t) + '<\/h2><div class="small muted" style="margin-top:14px">' + esc(U.scaleTitle) + '<\/div>';
+    h += '<div class="answers" role="group" aria-labelledby="qtext">' + U.scale.map(function (lab, i) {
+      return '<button class="ans" data-act="ans" data-v="' + (i + 1) + '" aria-pressed="' + (val === i + 1) + '"><span class="n ltr-nums">' + (i + 1) + '<\/span><span>' + esc(lab) + '<\/span><\/button>';
+    }).join('') + '<\/div>';
+    h += '<div class="qbar"><button class="toggle" data-act="unsure" aria-pressed="' + S.unsure[g] + '">' + ic('circle-help') + esc(S.unsure[g] ? U.unsureOn : U.unsure) + '<\/button>' +
+      '<div class="row"><button class="btn ghost sm" data-act="prev" ' + (S.ch === 0 && S.q === 0 ? 'disabled' : '') + '>' + ic(RTL ? 'chevron-right' : 'chevron-left') + esc(U.back) + '<\/button>' +
+      (val > 0 ? '<button class="btn sm" data-act="nextq">' + esc(U.next) + ic(RTL ? 'chevron-left' : 'chevron-right') + '<\/button>' : '') + '<\/div><\/div>';
+    if (S.unsure[g]) h += '<div class="tip" style="margin-top:12px">' + esc(U.unsureTip) + '<\/div>';
+    h += '<\/div><div><button class="btn ghost sm" data-act="home">' + esc(U.exit) + '<\/button><\/div><\/div>';
+    return h;
+  }
+  function campHTML() {
+    var last = S.ch === 5;
+    var h = '<div class="stack-lg">' + progHTML() + '<div class="card raise stack" style="text-align:center;align-items:center"><span class="aico" style="width:56px;height:56px;flex-basis:56px;border-radius:16px;background:var(--accent);color:var(--on-accent)">' + ic('tent') + '<\/span>' +
+      '<h2>' + esc(U.campDone) + ' ' + (S.ch + 1) + '<\/h2><p class="muted">' + esc(D.areas[S.ch].short) + '<\/p><p class="small muted">' + esc(U.campDoneText) + '<\/p><\/div>';
+    if (G.on) h += '<details class="acc"><summary>' + ic('message-circle') + '<b>' + esc(U.talkTitle) + '<\/b><span class="chev">' + ic('chevron-down') + '<\/span><\/summary><div class="body"><ul class="plain">' + D.areas[S.ch].talk.map(function (t) { return '<li>' + esc(t) + '<\/li>'; }).join('') + '<\/ul><\/div><\/details>';
+    h += '<div class="row"><button class="btn grow" data-act="' + (last ? 'finish' : 'nextcamp') + '">' + esc(last ? U.seeResults : U.continueTo) + '<\/button><button class="btn ghost" data-act="prev">' + esc(U.back) + '<\/button><\/div><\/div>';
+    return h;
+  }
+  function groupHTML() {
+    var h = '<div class="stack-lg"><div class="stack"><h1>' + esc(U.groupTitle) + '<\/h1><p class="muted">' + esc(U.groupPrivacy) + '<\/p><\/div>';
+    if (G.on) {
+      h += '<div class="card raise stack"><h2>' + esc(U.inviteTitle) + '<\/h2><p class="muted small">' + esc(U.inviteText) + '<\/p>' +
+        '<div><div class="eyebrow">' + esc(U.roomCode) + '<\/div><div class="code ltr">' + esc(G.code) + '<\/div><\/div>' +
+        '<div class="row"><button class="btn sm" data-act="copy-invite">' + ic('link') + esc(U.copyInvite) + '<\/button><button class="btn sm sec" data-act="copy-roomcode">' + ic('copy') + esc(U.copyCodeOnly) + '<\/button><a class="btn sm sec" target="_blank" rel="noopener" href="' + esc(waLink(inviteText())) + '">' + ic('message-circle') + esc(U.whatsappInvite) + '<\/a><\/div><\/div>';
+      h += '<div class="card stack"><h3>' + esc(U.members) + '<\/h3><div id="lobby">' + lobbyHTML() + '<\/div><\/div>';
+      h += '<div class="row"><button class="btn grow" data-act="play-from-group">' + ic('footprints') + esc(answeredCount() > 0 && answeredCount() < 40 ? U.resume : U.startSolo) + '<\/button><button class="btn ghost" data-act="leave">' + esc(U.leave) + '<\/button><\/div>';
+    } else {
+      var pre = S.joinCode || '';
+      h += '<div class="card stack"><div class="field"><label for="nick">' + esc(U.nickLabel) + '<\/label><input class="inp" id="nick" maxlength="16" autocomplete="nickname" placeholder="' + esc(U.nickPh) + '" value="' + esc(S.nick) + '"><\/div>';
+      if (G.status === 'connecting') h += '<p class="muted" role="status">' + esc(U.connecting) + '<\/p>';
+      if (G.status === 'error') h += '<p role="alert" style="color:var(--warn)">' + esc(G.err || U.roomFail) + '<\/p>';
+      h += '<button class="btn block" data-act="create-room" ' + (G.status === 'connecting' ? 'disabled' : '') + '>' + ic('plus') + esc(U.createRoom) + '<\/button>' +
+        '<div class="field"><label for="jcode">' + esc(U.roomCode) + '<\/label><input class="inp ltr" id="jcode" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="' + esc(U.roomCodePh) + '" value="' + esc(pre) + '"><\/div>' +
+        '<button class="btn sec block" data-act="join-room" ' + (G.status === 'connecting' ? 'disabled' : '') + '>' + ic('log-in') + esc(U.joinRoom) + '<\/button><\/div>';
+      h += '<div><button class="btn ghost sm" data-act="home">' + esc(U.exit) + '<\/button><\/div>';
+    }
+    return h + '<\/div>';
+  }
+  function lobbyHTML() {
+    var ms = members();
+    var h = '<ul class="links">' + ms.map(function (m, i) {
+      var st = m.done ? U.finished : (m.q > 0 ? U.inCamp + ' ' + (Math.min(5, m.ch) + 1) + ' · ' + m.q + '/40' : U.waiting);
+      return '<li style="display:flex;gap:10px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:10px">' + swatch(i, false, false) + '<span class="grow">' + bidi(m.you ? (m.nick + ' (' + U.you + ')') : m.nick) + '<\/span><small class="muted">' + esc(st) + '<\/small><\/li>';
+    }).join('') + '<\/ul>';
+    var total = Object.keys(G.peers).length + 1;
+    if (total > 2) h += '<p class="small muted">' + esc(U.roomFull) + '<\/p>';
+    if (G.err === 'rate') h += '<p class="small muted">' + esc(U.roomFail) + '<\/p>';
+    return h;
+  }
+  function waLink(text) { return 'https://wa.me/?text=' + encodeURIComponent(text); }
+  function shareBase() { return CFG.shareUrl || (location.protocol === 'file:' ? location.href.split('#')[0] : location.origin + location.pathname); }
+  function inviteLink() { return shareBase() + '#room-' + G.code; }
+  function inviteText() { return D.title + '\n' + inviteLink() + '\n' + U.roomCode + ': ' + G.code; }
+  function resultLink(entry) { return shareBase() + '#r-' + EJ.encode(entry.s); }
+
+  function resultsHTML() {
+    var e = curEntry(); if (!e) return homeHTML();
+    var L = levelsOf(e.s), order = priorityOrder(e.s), pl = chartPlayers(e), prev = prevEntry();
+    var counts = [0, 0, 0, 0]; L.forEach(function (v) { counts[v]++; });
+    var h = '<div class="stack-lg"><div class="stack"><div class="eyebrow">' + esc(fmtDate(e.t)) + '<\/div><h1>' + esc(U.resultsTitle) + '<\/h1><p class="muted small">' + esc(U.notDiagnosis) + '<\/p><\/div>';
+    // tally and priority
+    h += '<div class="card stack"><h3>' + esc(U.tallyTitle) + '<\/h3><div class="tally">' + [0, 1, 2, 3].map(function (i) { return '<div><b class="ltr-nums">' + counts[i] + '<\/b><span>' + esc(D.levels[i].short) + '<\/span><\/div>'; }).join('') + '<\/div>';
+    var weak = order.filter(function (i) { return L[i] < 3; }).slice(0, 2);
+    h += '<div><div class="eyebrow">' + esc(U.priority) + '<\/div>' + (weak.length ? '<ul class="plain" style="margin-top:6px">' + weak.map(function (i) { return '<li><b>' + esc(D.areas[i].name) + '<\/b> <span class="chip l' + L[i] + '">' + esc(D.levels[L[i]].short) + '<\/span><\/li>'; }).join('') + '<\/ul>' : '<p>' + esc(U.priorityNone) + '<\/p>') + '<\/div>';
+    var best = order[order.length - 1];
+    h += '<div><div class="eyebrow">' + esc(U.strongest) + '<\/div><div><b>' + esc(D.areas[best].name) + '<\/b> <span class="chip l' + L[best] + '">' + esc(D.levels[L[best]].short) + '<\/span><\/div><\/div><\/div>';
+    // chart
+    h += '<div class="card stack"><h2>' + esc(U.chartTitle) + '<\/h2><p class="small muted">' + esc(U.chartHow) + '<\/p><div id="chartbox">' + ladderHTML(pl, prev && pl.length === 1 ? prev.s : null) + '<\/div>' +
+      '<p class="small muted">' + esc(U.sameNote) + '<\/p><details><summary class="btn ghost sm" style="display:inline-flex">' + esc(U.tableView) + '<\/summary><div id="tablebox" style="margin-top:10px">' + tableHTML(pl, prev && pl.length === 1 ? prev.s : null) + '<\/div><\/details><\/div>';
+    // group + compare
+    h += '<div id="groupres" class="stack">' + groupResHTML() + '<\/div>';
+    h += compareHTML();
+    // plan
+    h += '<div class="stack"><h2>' + esc(U.planTitle) + '<\/h2><p class="small muted">' + esc(U.planNote) + '<\/p>';
+    order.forEach(function (i, rank) {
+      var lv = L[i], links = LINKS[A[i].id];
+      h += '<details class="acc"' + (rank < 2 && lv < 3 ? ' open' : '') + '><summary><span class="aico">' + ic(A[i].icon) + '<\/span><span class="grow"><b>' + A[i].id + '. ' + esc(D.areas[i].name) + '<\/b><br><span class="small muted ltr-nums">' + e.s[i] + ' / ' + EJ.maxOf(A[i]) + '<\/span> <span class="chip l' + lv + '">' + esc(D.levels[lv].short) + '<\/span><\/span><span class="chev">' + ic('chevron-down') + '<\/span><\/summary><div class="body">' +
+        '<p>' + esc(D.levels[lv].text) + '<\/p><div><h3>' + esc(U.steps) + '<\/h3><ul class="plain" style="margin-top:8px">' + D.areas[i][tier(lv)].map(function (t) { return '<li>' + esc(t) + '<\/li>'; }).join('') + '<\/ul><\/div>' +
+        '<div><h3>' + esc(U.links) + '<\/h3><ul class="links" style="margin-top:8px">' + links.map(linkItem).join('') + '<\/ul><\/div><\/div><\/details>';
+    });
+    h += '<details class="acc"><summary>' + ic('flag') + '<b>' + esc(U.levelsTitle) + '<\/b><span class="chev">' + ic('chevron-down') + '<\/span><\/summary><div class="body">' + D.levels.map(function (l, i) { return '<div><span class="chip l' + i + '">' + esc(l.name) + '<\/span><p style="margin-top:6px">' + esc(l.text) + '<\/p><\/div>'; }).join('') + '<\/div><\/details>';
+    h += '<details class="acc"><summary>' + ic('link') + '<b>' + esc(U.links) + '<\/b><span class="chev">' + ic('chevron-down') + '<\/span><\/summary><div class="body"><ul class="links">' + GENERAL_LINKS.map(linkItem).join('') + '<\/ul><\/div><\/details><\/div>';
+    // unsure
+    h += '<div class="card stack"><h3>' + esc(U.unsureTitle) + '<\/h3>';
+    if (e.u && e.u.length) h += '<p class="small muted">' + esc(U.unsureText) + '<\/p><ul class="plain">' + e.u.map(function (g) { var q = QS[g]; return '<li><span class="small muted">' + esc(D.areas[q.a].short) + '<\/span><br>' + esc(q.t) + '<\/li>'; }).join('') + '<\/ul>';
+    else h += '<p class="muted">' + esc(U.unsureNone) + '<\/p>';
+    h += '<\/div>';
+    // actions
+    h += '<div class="card stack"><h2>' + esc(U.actions) + '<\/h2><div class="row">' +
+      '<button class="btn" data-act="pdf" ' + (S.busy ? 'disabled' : '') + '>' + ic('file-down') + esc(S.busy === 'pdf' ? U.pdfBusy : U.pdf) + '<\/button>' +
+      (IN_ARTIFACT ? '' : '<button class="btn sec" data-act="print">' + ic('printer') + esc(U.print) + '<\/button>') +
+      '<button class="btn sec" data-act="copy-result">' + ic('link') + esc(U.copyCode) + '<\/button>' +
+      '<a class="btn sec" target="_blank" rel="noopener" href="' + esc(waLink(planText(e))) + '">' + ic('message-circle') + esc(U.whatsapp) + '<\/a>' +
+      '<a class="btn sec" target="_blank" rel="noopener" href="' + esc(reminderLink()) + '">' + ic('calendar-plus') + esc(U.remind) + '<\/a><\/div>' +
+      '<p class="small muted">' + esc(U.remindNote) + '<\/p>' + (storageOff ? '<p class="small" style="color:var(--warn)">' + esc(U.storageOff) + '<\/p>' : '<p class="small muted">' + esc(U.savedLocal) + '<\/p>') + '<\/div>';
+    // history + export
+    h += '<div class="card stack"><h3>' + esc(U.history) + '<\/h3>' + historyHTML() + '<\/div>';
+    h += '<div class="row"><button class="btn grow" data-act="retake">' + ic('rotate-ccw') + esc(U.retake) + '<\/button><button class="btn ghost" data-act="home">' + esc(U.exit) + '<\/button><\/div>' + foot() + '<\/div>';
+    return h;
+  }
+  function linkItem(l) {
+    return '<li><a href="' + esc(l.u) + '" target="_blank" rel="noopener">' + ic('external-link') + '<span><span>' + esc(l[LANG]) + '<\/span><small>' + esc(l.src) + ' · ' + esc(U.openLink) + '<\/small><\/span><\/a><\/li>';
+  }
+  function groupResHTML() {
+    if (!G.on) return '';
+    var e = curEntry(), ms = members(), pend = ms.filter(function (m) { return !m.sh; });
+    var h = '<div class="card stack"><h2>' + ic('users') + ' ' + esc(U.groupChart) + '<\/h2>' +
+      '<button class="toggle" data-act="share" aria-pressed="' + S.shareOn + '">' + ic(S.shareOn ? 'users' : 'eye-off') + esc(S.shareOn ? U.shareOn : U.shareOff) + '<\/button><p class="small muted">' + esc(U.shareHint) + '<\/p>';
+    var pendOthers = pend.filter(function (m) { return !m.you; });
+    if (pendOthers.length) h += '<div class="small"><b>' + esc(U.pendingTitle) + ':<\/b> ' + pendOthers.map(function (m) { return bidi(m.nick); }).join('، ') + '<\/div>';
+    var pl2 = chartPlayers(e);
+    if (pl2.length === 2) {
+      var gaps = A.map(function (a, i) { var l0 = EJ.levelOf(a, pl2[0].scores[i]), l1 = EJ.levelOf(a, pl2[1].scores[i]); return { i: i, g: Math.abs(l0 - l1), lo: l0 + l1 }; })
+        .sort(function (x, y) { return (y.g - x.g) || (x.lo - y.lo) || (x.i - y.i); }).slice(0, 2);
+      h += '<div class="tip"><b>' + esc(U.startTalk) + '<\/b><ul class="plain" style="margin-top:6px">' + gaps.map(function (x) { return '<li><b>' + esc(D.areas[x.i].name) + '<\/b><br>' + esc(D.areas[x.i].talk[0]) + '<\/li>'; }).join('') + '<\/ul><\/div>';
+    }
+    h += '<details><summary class="btn ghost sm" style="display:inline-flex">' + esc(U.groupTalk) + '<\/summary><div class="stack" style="margin-top:10px">' + A.map(function (a, i) {
+      return '<div><b>' + a.id + '. ' + esc(D.areas[i].short) + '<\/b><ul class="plain">' + D.areas[i].talk.map(function (t) { return '<li>' + esc(t) + '<\/li>'; }).join('') + '<\/ul><\/div>';
+    }).join('') + '<\/div><\/details><\/div>';
+    return h;
+  }
+  function compareHTML() {
+    var h = '<div class="card stack"><h3>' + ic('users') + ' ' + esc(U.compareTitle) + '<\/h3><p class="small muted">' + esc(U.compareNote) + '<\/p>';
+    if (S.codes.length) h += '<ul class="links">' + S.codes.map(function (c, i) { return '<li style="display:flex;gap:10px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:10px"><span class="grow">' + bidi(c.label || U.friend) + '<\/span><button class="btn ghost sm" data-act="rm-code" data-i="' + i + '">' + esc(U.remove) + '<\/button><\/li>'; }).join('') + '<\/ul>';
+    h += '<div class="field"><label for="clabel">' + esc(U.compareLabel) + '<\/label><input class="inp" id="clabel" maxlength="16"><\/div><div class="field"><label for="ccode">' + esc(U.comparePaste) + '<\/label><input class="inp ltr" id="ccode" autocapitalize="off" autocomplete="off" spellcheck="false"><\/div>' +
+      '<button class="btn sec" data-act="add-code">' + ic('plus') + esc(U.compareAdd) + '<\/button><\/div>';
+    return h;
+  }
+  function historyHTML() {
+    var h = '';
+    if (!S.history.length) return '<p class="muted small">' + esc(U.historyEmpty) + '<\/p>';
+    h += '<ul class="links">' + S.history.map(function (e, i) {
+      return '<li style="display:flex;gap:10px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:10px"><span class="grow">' + esc(U.savedOn) + ' ' + esc(fmtDate(e.t)) + '<br><small class="muted ltr-nums">' + e.s.join(' · ') + '<\/small><\/span>' +
+        (i === S.viewIdx ? '<span class="chip">✓<\/span>' : '<button class="btn ghost sm" data-act="view" data-i="' + i + '">' + esc(U.seeResult) + '<\/button>') + '<\/li>';
+    }).reverse().join('') + '<\/ul>';
+    h += '<div class="row"><button class="btn sec sm" data-act="export">' + ic('copy') + esc(U.exportCopy) + '<\/button><button class="btn ghost sm" data-act="clear-history">' + esc(U.clearHistory) + '<\/button><\/div>';
+    if (S.confirm === 'clear') h += '<div class="confirm" role="alert"><span class="grow">' + esc(U.restartConfirm.replace(/\(.*?\)|（.*?）/g, '')) + '<\/span><button class="btn sm" data-act="clear-yes">' + esc(U.yes) + '<\/button><button class="btn sm ghost" data-act="confirm-no">' + esc(U.no) + '<\/button><\/div>';
+    h += '<div class="field"><label for="imp">' + esc(U.exportTitle) + '<\/label><input class="inp ltr" id="imp" placeholder="' + esc(U.importPaste) + '" autocomplete="off" spellcheck="false"><\/div><button class="btn sec sm" data-act="import">' + esc(U.importBtn) + '<\/button>';
+    return h;
+  }
+  function planText(e) {
+    var L = levelsOf(e.s), order = priorityOrder(e.s), lines = [D.title, ''];
+    A.forEach(function (a, i) { lines.push(a.id + '. ' + D.areas[i].short + ': ' + e.s[i] + '/' + EJ.maxOf(a) + ' (' + D.levels[L[i]].short + ')'); });
+    var weak = order.filter(function (i) { return L[i] < 3; }).slice(0, 2);
+    if (weak.length) { lines.push('', U.priority + ':'); weak.forEach(function (i) { lines.push('- ' + D.areas[i].name); lines.push('  ' + LINKS[A[i].id][0].u); }); }
+    lines.push('', shareBase());
+    return lines.join('\n');
+  }
+  function reminderLink() {
+    var d = new Date(Date.now() + 90 * 86400000), e = new Date(d.getTime() + 86400000);
+    function f(x) { return x.getUTCFullYear() + ('0' + (x.getUTCMonth() + 1)).slice(-2) + ('0' + x.getUTCDate()).slice(-2); }
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(D.title) + '&details=' + encodeURIComponent(shareBase()) + '&dates=' + f(d) + '/' + f(e);
+  }
+
+  /* ---------- report (PDF and print) ---------- */
+  function reportPages(e) {
+    var L = levelsOf(e.s), order = priorityOrder(e.s), pl = chartPlayers(e), prev = prevEntry(), pr = (prev && pl.length === 1) ? prev.s : null;
+    var counts = [0, 0, 0, 0]; L.forEach(function (v) { counts[v]++; });
+    var pages = [];
+    function head() {
+      return '<div class="rpt-head"><div><h1>' + esc(U.reportTitle) + '<\/h1><div class="small" style="color:#504A86">' + esc(U.dateWord) + ': ' + esc(fmtDate(e.t)) + (S.nick ? ' · ' + esc(U.nameWord) + ': ' + bidi(S.nick) : '') + '<\/div><\/div><\/div>';
+    }
+    function list(arr) { return '<ul class="plain">' + arr.map(function (t) { return '<li>' + esc(t) + '<\/li>'; }).join('') + '<\/ul>'; }
+    // 1: chart
+    pages.push(head() + '<div class="stack"><p class="small" style="color:#504A86">' + esc(U.notDiagnosis) + '<\/p><div class="tally">' + [0, 1, 2, 3].map(function (i) { return '<div><b class="ltr-nums">' + counts[i] + '<\/b><span>' + esc(D.levels[i].short) + '<\/span><\/div>'; }).join('') + '<\/div>' +
+      '<div class="card"><h2>' + esc(U.chartTitle) + '<\/h2><p class="small" style="color:#504A86;margin-bottom:8px">' + esc(U.chartHow) + '<\/p>' + ladderHTML(pl, pr, { resolved: true }) + '<\/div><\/div>');
+    // 2: table, unsure, notes
+    pages.push(head() + '<div class="stack">' + tableHTML(pl, pr) + '<div class="card"><h3>' + esc(U.unsureTitle) + '<\/h3>' +
+      (e.u && e.u.length ? '<ul class="plain" style="margin-top:6px">' + e.u.map(function (g) { return '<li>' + esc(QS[g].t) + '<\/li>'; }).join('') + '<\/ul>' : '<p style="margin-top:6px">' + esc(U.unsureNone) + '<\/p>') + '<\/div>' +
+      '<div class="card"><h3>' + esc(U.assumptions) + '<\/h3>' + list(U.assumptionsText) + '<p class="small" style="margin-top:8px;color:#504A86">' + esc(U.footNote) + '<\/p><\/div><\/div>');
+    // 3-5: two areas per page (stage, steps, links), most urgent first
+    for (var k = 0; k < 6; k += 2) {
+      pages.push(head() + (k === 0 ? '<h2>' + esc(U.planTitle) + '<\/h2><p class="small" style="color:#504A86;margin-bottom:8px">' + esc(U.planNote) + '<\/p>' : '') + '<div class="stack">' + order.slice(k, k + 2).map(function (i) {
+        var lv = L[i];
+        return '<div class="acc-like"><div class="row" style="margin-bottom:6px"><b>' + A[i].id + '. ' + esc(D.areas[i].name) + '<\/b><span class="chip l' + lv + '">' + esc(D.levels[lv].name) + '<\/span><span class="ltr-nums small" style="color:#504A86">' + e.s[i] + ' / ' + EJ.maxOf(A[i]) + '<\/span><\/div>' +
+          '<p style="margin-bottom:8px">' + esc(D.levels[lv].text) + '<\/p><h3>' + esc(U.steps) + '<\/h3>' + list(D.areas[i][tier(lv)]) +
+          '<h3 style="margin-top:8px">' + esc(U.links) + '<\/h3><ul class="links">' + LINKS[A[i].id].map(function (l) { return '<li><a href="' + esc(l.u) + '"><b>' + esc(l[LANG]) + '<\/b> <span class="small" style="color:#504A86">' + esc(l.src) + '<\/span><span class="url">' + esc(l.u) + '<\/span><\/a><\/li>'; }).join('') + '<\/ul><\/div>';
+      }).join('') + '<\/div>');
+    }
+    // 6: talk prompts for couples
+    if (pl.length > 1 || G.on) pages.push(head() + '<h2>' + esc(U.groupTalk) + '<\/h2><div class="stack">' + A.map(function (a, i) { return '<div class="acc-like"><b>' + a.id + '. ' + esc(D.areas[i].name) + '<\/b>' + list(D.areas[i].talk) + '<\/div>'; }).join('') + '<\/div>');
+    var n = pages.length;
+    return '<div class="rpt" dir="' + (RTL ? 'rtl' : 'ltr') + '" lang="' + LANG + '">' + pages.map(function (c, i) {
+      return '<section class="rpt-page">' + c + '<div class="rpt-foot"><span>' + esc(U.reportFoot) + '<\/span><span class="ltr-nums">' + esc(U.page) + ' ' + (i + 1) + ' / ' + n + '<\/span><\/div><\/section>';
+    }).join('') + '<\/div>';
+  }
+  function loadScript(src) {
+    return new Promise(function (res, rej) { var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = function () { rej(new Error('load ' + src)); }; document.head.appendChild(s); });
+  }
+  function saveBlob(blob, name) {
+    if (IN_ARTIFACT) {
+      return withTimeout(window.claude.use('downloads'), 8000).then(function (dl) {
+        if (!dl) throw new Error('nodl');
+        return dl.save({ filename: name, data: blob });
+      });
+    }
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000); return Promise.resolve();
+  }
+  function makePdf() {
+    var e = curEntry(); if (!e || S.busy) return;
+    S.busy = 'pdf'; render();
+    var stage = $('#pdfStage'); stage.innerHTML = reportPages(e);
+    var libs = [];
+    if (!window.html2canvas) libs.push(loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'));
+    if (!(window.jspdf && window.jspdf.jsPDF)) libs.push(loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'));
+    return Promise.all(libs).then(function () { return document.fonts && document.fonts.ready; }).then(function () {
+      var pages = Array.prototype.slice.call(stage.querySelectorAll('.rpt-page')), doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' }), k = 210 / 794, chain = Promise.resolve();
+      pages.forEach(function (p, i) {
+        chain = chain.then(function () { return window.html2canvas(p, { scale: 2, backgroundColor: '#ffffff', useCORS: true, logging: false, width: 794, height: 1123, windowWidth: 794 }); }).then(function (cv) {
+          if (i > 0) doc.addPage();
+          doc.addImage(cv.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, 210, 297);
+          var pr = p.getBoundingClientRect();
+          Array.prototype.forEach.call(p.querySelectorAll('a[href]'), function (a) {
+            var r = a.getBoundingClientRect(); doc.link((r.left - pr.left) * k, (r.top - pr.top) * k, r.width * k, r.height * k, { url: a.getAttribute('href') });
+          });
+        });
+      });
+      return chain.then(function () { return doc.output('blob'); });
+    }).then(function (blob) {
+      return saveBlob(blob, 'emotional-maturity-' + new Date(e.t).toISOString().slice(0, 10) + '-' + LANG + '.pdf');
+    }).then(function () { toast(U.pdfDone); }).catch(function (err) {
+      if (err && err.code === 'declined') return; toast(U.pdfFail);
+    }).then(function () { S.busy = ''; stage.innerHTML = ''; render(); });
+  }
+  function printReport() {
+    var e = curEntry(); if (!e) return;
+    $('#printRoot').innerHTML = reportPages(e);
+    setTimeout(function () { try { window.print(); } catch (x) { toast(U.pdfFail); } }, 250);
+  }
+
+  /* ---------- actions ---------- */
+  var lastKey = '';
+  function go(screen) { S.screen = screen; S.confirm = ''; render(); }
+  function startNew() {
+    S.answers = new Array(40).fill(0); S.unsure = new Array(40).fill(false); S.ch = 0; S.q = 0; S.confirm = ''; save(); go('pledge'); schedulePush(true);
+  }
+  function nextQuestion() {
+    var a = A[S.ch];
+    if (S.q < a.n - 1) { S.q++; render(); } else { S.screen = 'camp'; save(); render(); schedulePush(true); }
+  }
+  function finish() {
+    var s = EJ.sums(S.answers); if (!s) return;
+    var u = []; S.unsure.forEach(function (f, i) { if (f) u.push(i); });
+    S.history.push({ t: Date.now(), s: s, u: u }); S.history = S.history.slice(-30); S.viewIdx = S.history.length - 1;
+    S.answers = new Array(40).fill(0); S.unsure = new Array(40).fill(false); S.ch = 0; S.q = 0; save(); go('results'); schedulePush(true);
+  }
+  function act(a, el) {
+    switch (a) {
+      case 'theme': applyTheme(el.dataset.t, true); break;
+      case 'home': go('home'); break;
+      case 'start': if (answeredCount() > 0 && S.confirm !== 'restart' && answeredCount() < 40) { S.confirm = 'restart'; render(); } else startNew(); break;
+      case 'restart-yes': startNew(); break;
+      case 'confirm-no': S.confirm = ''; render(); break;
+      case 'resume': S.screen = 'q'; { var first = S.answers.findIndex(function (v) { return v === 0; }); if (first < 0) first = 0; S.ch = QS[first].a; S.q = QS[first].j; } render(); break;
+      case 'pledge-ok': S.ch = 0; S.q = 0; go('intro'); break;
+      case 'begin': S.q = 0; go('q'); break;
+      case 'ans': {
+        var g = CH_START[S.ch] + S.q; S.answers[g] = +el.dataset.v; save(); schedulePush(false);
+        render(); var d = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 260;
+        var key = S.ch + ':' + S.q; setTimeout(function () { if (S.screen === 'q' && (S.ch + ':' + S.q) === key) nextQuestion(); }, d);
+        break;
+      }
+      case 'nextq': nextQuestion(); break;
+      case 'unsure': { var g2 = CH_START[S.ch] + S.q; S.unsure[g2] = !S.unsure[g2]; save(); render(); break; }
+      case 'prev':
+        if (S.screen === 'camp') { S.q = A[S.ch].n - 1; S.screen = 'q'; }
+        else if (S.q > 0) S.q--; else if (S.ch > 0) { S.ch--; S.q = A[S.ch].n - 1; }
+        render(); break;
+      case 'nextcamp': S.ch++; S.q = 0; save(); go('intro'); schedulePush(true); break;
+      case 'finish': finish(); break;
+      case 'see-last': S.viewIdx = S.history.length - 1; go('results'); break;
+      case 'view': S.viewIdx = +el.dataset.i; render(); window.scrollTo(0, 0); break;
+      case 'retake': startNew(); break;
+      case 'group': go('group'); break;
+      case 'create-room': case 'join-room': {
+        var n = ($('#nick') || {}).value || ''; S.nick = n.replace(/[\u0000-\u001f]/g, '').trim().slice(0, 16); save();
+        var code = a === 'create-room' ? EJ.newRoomCode() : EJ.cleanRoomCode(($('#jcode') || {}).value);
+        if (!code) { toast(U.compareBad); break; }
+        if (!S.nick) { var ni = $('#nick'); if (ni) ni.focus(); toast(U.nickLabel); break; }
+        joinGroup(code); break;
+      }
+      case 'copy-invite': copyWithToast(inviteLink()); break;
+      case 'copy-roomcode': copyWithToast(G.code); break;
+      case 'leave': leaveGroup(); break;
+      case 'play-from-group': if (answeredCount() > 0 && answeredCount() < 40) act('resume'); else startNew(); break;
+      case 'share': S.shareOn = !S.shareOn; pushNow(); render(); break;
+      case 'add-code': {
+        var raw = ($('#ccode') || {}).value || '', label = (($('#clabel') || {}).value || '').replace(/[\u0000-\u001f]/g, '').trim().slice(0, 16);
+        var m = /#?r-([0-9a-z]{7})/i.exec(raw) || /^([0-9a-z]{7})$/i.exec(raw.trim()); var sc = m ? EJ.decode(m[1]) : null;
+        if (!sc) { toast(U.compareBad); break; }
+        var used = (G.on ? members().length : 1) + S.codes.length; if (used >= 2) { toast(U.compareFull); break; }
+        S.codes.push({ label: label || (U.friend + ' ' + (S.codes.length + 1)), s: sc }); save(); render(); break;
+      }
+      case 'rm-code': S.codes.splice(+el.dataset.i, 1); save(); render(); break;
+      case 'copy-result': copyWithToast(resultLink(curEntry())); break;
+      case 'pdf': makePdf(); break;
+      case 'print': printReport(); break;
+      case 'export': copyWithToast('EMJ1.' + btoa(unescape(encodeURIComponent(JSON.stringify({ h: S.history }))))); break;
+      case 'import': {
+        var v = (($('#imp') || {}).value || '').trim().replace(/^EMJ1\./, '');
+        try {
+          var obj = JSON.parse(decodeURIComponent(escape(atob(v)))), inc = sanitizeHistory(obj.h);
+          if (!inc.length) throw new Error('empty');
+          var have = {}; S.history.forEach(function (e) { have[e.t] = 1; }); inc.forEach(function (e) { if (!have[e.t]) S.history.push(e); });
+          S.history = sanitizeHistory(S.history); S.viewIdx = S.history.length - 1; save(); toast(U.importOk); render();
+        } catch (x) { toast(U.importBad); }
+        break;
+      }
+      case 'clear-history': S.confirm = 'clear'; render(); break;
+      case 'clear-yes': S.history = []; S.viewIdx = -1; S.confirm = ''; save(); go('home'); break;
+    }
+  }
+
+  /* ---------- render ---------- */
+  function liveRefresh() {
+    var rb = $('#roombar'); if (rb) rb.innerHTML = roomBarHTML();
+    var lb = $('#lobby'); if (lb) lb.innerHTML = lobbyHTML();
+    var gr = $('#groupres'); if (gr) gr.innerHTML = groupResHTML();
+    var cb = $('#chartbox');
+    if (cb && S.screen === 'results') {
+      var e = curEntry(), pl = chartPlayers(e), prev = prevEntry();
+      cb.innerHTML = ladderHTML(pl, prev && pl.length === 1 ? prev.s : null); var tb = $('#tablebox'); if (tb) tb.innerHTML = tableHTML(pl, prev && pl.length === 1 ? prev.s : null);
+    }
+  }
+  function render() {
+    var html;
+    switch (S.screen) {
+      case 'pledge': html = pledgeHTML(); break;
+      case 'intro': html = introHTML(); break;
+      case 'q': html = questionHTML(); break;
+      case 'camp': html = campHTML(); break;
+      case 'group': html = groupHTML(); break;
+      case 'results': html = resultsHTML(); break;
+      default: html = homeHTML();
+    }
+    var keep = {};
+    ['nick', 'jcode', 'clabel', 'ccode', 'imp'].forEach(function (id) { var el = $('#' + id); if (el) keep[id] = el.value; });
+    $('#view').innerHTML = html;
+    Object.keys(keep).forEach(function (id) { var el = $('#' + id); if (el && keep[id]) el.value = keep[id]; });
+    var rb = $('#roombar'); if (rb) rb.innerHTML = roomBarHTML();
+    var key = S.screen + ':' + S.ch + ':' + (S.screen === 'q' ? S.q : '');
+    if (key !== lastKey) {
+      lastKey = key; window.scrollTo(0, 0);
+      var hd = $('#view h1, #view h2'); if (hd) { hd.setAttribute('tabindex', '-1'); try { hd.focus({ preventScroll: true }); } catch (x) { } }
+    }
+  }
+  function boot() {
+    document.addEventListener('click', function (ev) { var t = ev.target.closest && ev.target.closest('[data-act]'); if (t && !t.disabled) { ev.preventDefault(); act(t.dataset.act, t); } });
+    document.addEventListener('keydown', function (ev) {
+      if (S.screen === 'q' && /^[1-4]$/.test(ev.key) && !/INPUT|TEXTAREA/.test((ev.target || {}).tagName || '')) { var b = $('.ans[data-v="' + ev.key + '"]'); if (b) b.click(); }
+    });
+    window.addEventListener('hashchange', handleHash);
+    var savedTheme = null; try { savedTheme = localStorage.getItem(LS_KEY + '.theme'); } catch (e) { }
+    var explicit = document.documentElement.getAttribute('data-theme');
+    applyTheme(THEMES.indexOf(savedTheme) >= 0 ? savedTheme : (THEMES.indexOf(explicit) >= 0 ? explicit : 'light'), false);
+    load();
+    if (S.history.length) S.viewIdx = S.history.length - 1;
+    handleHash(true);
+    render();
+  }
+  function handleHash(first) {
+    var h = location.hash, rc = EJ.parseRoomHash(h), rs = EJ.parseResultHash(h);
+    if (rs.length) {
+      rs.forEach(function (sc) {
+        var dup = S.codes.some(function (c) { return EJ.encode(c.s) === EJ.encode(sc); }) || (S.history.length && EJ.encode(S.history[S.viewIdx < 0 ? 0 : S.viewIdx].s) === EJ.encode(sc));
+        if (!dup && S.codes.length < 1) S.codes.push({ label: U.friend + ' ' + (S.codes.length + 1), s: sc });
+      });
+      save(); if (!first) { toast(U.compareTitle); render(); }
+    }
+    if (rc && !G.on) { S.joinCode = rc; S.screen = 'group'; if (!first) render(); }
+  }
+  window.__EMJ = { S: S, G: G, EJ: EJ, QS: QS, render: render, act: act }; // handle for tests
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+
+</script>
+</body>
+</html>
