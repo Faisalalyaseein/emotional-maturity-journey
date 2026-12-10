@@ -3,7 +3,7 @@
 <!--
 Name: en.html
 Type: tool (web page)
-Description: Emotional Maturity Journey (English version): a 40-statement self-assessment in six areas, shown as a step-by-step journey with a results ladder, growth plan, PDF export and a live room for a couple. One file, no server.
+Description: Emotional Maturity Journey (English): a 40-statement self-assessment in six areas, shown as a step-by-step journey with a results ladder, growth plan, PDF export and a live room for a couple. One file, no server.
 Date: 2026-12-10
 Status: draft
 -->
@@ -12,7 +12,7 @@ Status: draft
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Emotional Maturity Journey</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="claude:search" content="A self-assessment on emotional maturity played as a journey of six camps and 40 statements. You rate each statement from 1 to 4, then see your result on a four-stage ladder with a growth plan, helpful links and a PDF report. Two people can play together from two devices and compare results. English interface in navy and blue.">
+<meta name="claude:search" content="A self-assessment on emotional maturity played as a journey of six camps and 40 statements. You rate each statement from 1 to 4, then see your result on a four-stage ladder with a growth plan, helpful links and a PDF report. Two people can play together from two devices, compare results and guess each other's stages.">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -253,6 +253,34 @@ bdi, .ltr { unicode-bidi: isolate; }
 .tbl-wrap { overflow-x: auto; }
 button[disabled] { opacity: .55; cursor: not-allowed; }
 
+/* conflict styles page */
+.pbar { height: 8px; border-radius: 4px; background: var(--b2); overflow: hidden; }
+.pbar i { display: block; height: 100%; background: var(--primary); transition: width .25s; }
+.ans.pick { align-items: flex-start; text-align: start; }
+.ans.pick .n { flex: 0 0 34px; }
+.ans.pick span:last-child { line-height: 1.5; }
+.chip.u0 { background: var(--b1); } .chip.u1 { background: var(--b3); } .chip.u2 { background: var(--accent); color: var(--on-accent); }
+.bands.b3 i:nth-child(1) { background: var(--b0); } .bands.b3 i:nth-child(2) { background: var(--b2); } .bands.b3 i:nth-child(3) { background: var(--b3); }
+.ticks.t3 { display: grid; }
+.ticks.t3 span { font-size: .66rem; overflow-wrap: anywhere; }
+.stgs.s3 { grid-template-columns: repeat(3, 1fr); }
+
+/* conflict map */
+.mapwrap { position: relative; padding: 26px 28px; margin-inline: auto; max-width: 480px; width: 100%; box-sizing: border-box; }
+.mlab { position: absolute; font-size: .72rem; color: var(--ink2); white-space: nowrap; }
+.mup { top: 4px; left: 50%; transform: translateX(-50%); } .mdown { bottom: 4px; left: 50%; transform: translateX(-50%); }
+.mleft { left: 14px; top: 50%; transform: translate(-50%, -50%) rotate(-90deg); } .mright { right: 14px; top: 50%; transform: translate(50%, -50%) rotate(90deg); }
+.mapbox { position: relative; aspect-ratio: 1 / 1; width: 100%; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--panel); }
+.mz { position: absolute; padding: 10px; display: flex; flex-direction: column; gap: 2px; color: var(--ink); line-height: 1.25; overflow: hidden; }
+.mz.low { justify-content: flex-end; }
+.mz b { font-size: .9rem; } .mz small { font-size: .64rem; color: var(--ink2); }
+.mzs { display: flex; gap: 8px; margin-top: 4px; font-size: .74rem; font-weight: 700; }
+.mzv { display: inline-flex; align-items: center; gap: 3px; } .mzv .mk-sw { width: 11px; height: 11px; flex-basis: 11px; } .mzv svg { width: 11px; height: 11px; }
+.mz.mid { align-items: center; text-align: center; justify-content: center; border-radius: 14px; box-shadow: 0 2px 10px rgba(21,4,109,.12); color: #15046D; padding: 6px; }
+.mz.mid b { font-size: .8rem; } .mz.mid .mzs { justify-content: center; margin-top: 2px; }
+.mpt { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; transition: left 1.1s cubic-bezier(.2, .8, .2, 1), top 1.1s cubic-bezier(.2, .8, .2, 1); filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .35)); }
+.mpt svg { width: 22px; height: 22px; display: block; }
+
 </style>
 </head>
 <body>
@@ -263,7 +291,7 @@ button[disabled] { opacity: .55; cursor: not-allowed; }
 </div>
 <div id="printRoot" aria-hidden="true"></div>
 <div id="pdfStage" aria-hidden="true"></div>
-<script>window.__LANG__ = "en"; window.__CFG__ = {"shareUrl": "https://faisalalyaseein.github.io/emotional-maturity-journey/en.html", "otherUrl": "https://faisalalyaseein.github.io/emotional-maturity-journey/"}; window.__ICONS__ = {"baby": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M9 12h.01\" /> <path d=\"M15 12h.01\" /> <path d=\"M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5\" /> <path d=\"M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1\" /> <\/svg>", "battery-medium": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <rect x=\"2\" y=\"7\" rx=\"2\" ry=\"2\" /> <line x1=\"22\" x2=\"22\" y1=\"11\" y2=\"13\" /> <line x1=\"6\" x2=\"6\" y1=\"11\" y2=\"13\" /> <line x1=\"10\" x2=\"10\" y1=\"11\" y2=\"13\" /> <\/svg>", "calendar-plus": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M8 2v4\" /> <path d=\"M16 2v4\" /> <path d=\"M21 13V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8\" /> <path d=\"M3 10h18\" /> <path d=\"M16 19h6\" /> <path d=\"M19 16v6\" /> <\/svg>", "check": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M20 6 9 17l-5-5\" /> <\/svg>", "chevron-down": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m6 9 6 6 6-6\" /> <\/svg>", "chevron-left": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m15 18-6-6 6-6\" /> <\/svg>", "chevron-right": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m9 18 6-6-6-6\" /> <\/svg>", "circle-help": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\" /> <path d=\"M12 17h.01\" /> <\/svg>", "cloud-rain": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242\" /> <path d=\"M16 14v6\" /> <path d=\"M8 14v6\" /> <path d=\"M12 16v6\" /> <\/svg>", "copy": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <rect x=\"8\" y=\"8\" rx=\"2\" ry=\"2\" /> <path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\" /> <\/svg>", "door-open": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M13 4h3a2 2 0 0 1 2 2v14\" /> <path d=\"M2 20h3\" /> <path d=\"M13 20h9\" /> <path d=\"M10 12v.01\" /> <path d=\"M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z\" /> <\/svg>", "external-link": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M15 3h6v6\" /> <path d=\"M10 14 21 3\" /> <path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\" /> <\/svg>", "eye-off": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49\" /> <path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\" /> <path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\" /> <path d=\"m2 2 20 20\" /> <\/svg>", "file-down": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\" /> <path d=\"M14 2v4a2 2 0 0 0 2 2h4\" /> <path d=\"M12 18v-6\" /> <path d=\"m9 15 3 3 3-3\" /> <\/svg>", "flag": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z\" /> <line x1=\"4\" x2=\"4\" y1=\"22\" y2=\"15\" /> <\/svg>", "flame": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\" /> <\/svg>", "footprints": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z\" /> <path d=\"M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z\" /> <path d=\"M16 17h4\" /> <path d=\"M4 13h4\" /> <\/svg>", "hand-heart": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16\" /> <path d=\"m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9\" /> <path d=\"m2 15 6 6\" /> <path d=\"M19.5 8.5c.7-.7 1.5-1.6 1.5-2.7A2.73 2.73 0 0 0 16 4a2.78 2.78 0 0 0-5 1.8c0 1.2.8 2 1.5 2.8L16 12Z\" /> <\/svg>", "heart-handshake": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\" /> <path d=\"M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66\" /> <path d=\"m18 15-2-2\" /> <path d=\"m15 18-2-2\" /> <\/svg>", "link": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\" /> <path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\" /> <\/svg>", "lock": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <rect x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /> <path d=\"M7 11V7a5 5 0 0 1 10 0v4\" /> <\/svg>", "log-in": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4\" /> <polyline points=\"10 17 15 12 10 7\" /> <line x1=\"15\" x2=\"3\" y1=\"12\" y2=\"12\" /> <\/svg>", "message-circle": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\" /> <\/svg>", "mountain-snow": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m8 3 4 8 5-5 5 15H2L8 3z\" /> <path d=\"M4.14 15.08c2.62-1.57 5.24-1.43 7.86.42 2.74 1.94 5.49 2 8.23.19\" /> <\/svg>", "plus": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M5 12h14\" /> <path d=\"M12 5v14\" /> <\/svg>", "printer": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\" /> <path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\" /> <rect x=\"6\" y=\"14\" rx=\"1\" /> <\/svg>", "rotate-ccw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" /> <path d=\"M3 3v5h5\" /> <\/svg>", "search": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <circle cx=\"11\" cy=\"11\" r=\"8\" /> <path d=\"m21 21-4.3-4.3\" /> <\/svg>", "share-2": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <circle cx=\"18\" cy=\"5\" r=\"3\" /> <circle cx=\"6\" cy=\"12\" r=\"3\" /> <circle cx=\"18\" cy=\"19\" r=\"3\" /> <line x1=\"8.59\" x2=\"15.42\" y1=\"13.51\" y2=\"17.49\" /> <line x1=\"15.41\" x2=\"8.59\" y1=\"6.51\" y2=\"10.49\" /> <\/svg>", "smile": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M8 14s1.5 2 4 2 4-2 4-2\" /> <line x1=\"9\" x2=\"9.01\" y1=\"9\" y2=\"9\" /> <line x1=\"15\" x2=\"15.01\" y1=\"9\" y2=\"9\" /> <\/svg>", "sprout": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M7 20h10\" /> <path d=\"M10 20c5.5-2.5.8-6.4 3-10\" /> <path d=\"M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z\" /> <path d=\"M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z\" /> <\/svg>", "tent": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M3.5 21 14 3\" /> <path d=\"M20.5 21 10 3\" /> <path d=\"M15.5 21 12 15l-3.5 6\" /> <path d=\"M2 21h20\" /> <\/svg>", "trees": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z\" /> <path d=\"M7 16v6\" /> <path d=\"M13 19v3\" /> <path d=\"M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5\" /> <\/svg>", "triangle-alert": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /> <path d=\"M12 9v4\" /> <path d=\"M12 17h.01\" /> <\/svg>", "unlink": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m18.84 12.25 1.72-1.71h-.02a5.004 5.004 0 0 0-.12-7.07 5.006 5.006 0 0 0-6.95 0l-1.72 1.71\" /> <path d=\"m5.17 11.75-1.71 1.71a5.004 5.004 0 0 0 .12 7.07 5.006 5.006 0 0 0 6.95 0l1.71-1.71\" /> <line x1=\"8\" x2=\"8\" y1=\"2\" y2=\"5\" /> <line x1=\"2\" x2=\"5\" y1=\"8\" y2=\"8\" /> <line x1=\"16\" x2=\"16\" y1=\"19\" y2=\"22\" /> <line x1=\"19\" x2=\"22\" y1=\"16\" y2=\"16\" /> <\/svg>", "user-round": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <circle cx=\"12\" cy=\"8\" r=\"5\" /> <path d=\"M20 21a8 8 0 0 0-16 0\" /> <\/svg>", "user": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\" /> <circle cx=\"12\" cy=\"7\" r=\"4\" /> <\/svg>", "users": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <path d=\"M16 3.13a4 4 0 0 1 0 7.75\" /> <\/svg>", "x": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" /> <\/svg>"};</script>
+<script>window.__LANG__ = "en"; window.__CFG__ = {"shareUrl": "https://faisalalyaseein.github.io/emotional-maturity-journey/en.html", "otherUrl": "https://faisalalyaseein.github.io/emotional-maturity-journey/index.html"}; window.__ICONS__ = {"baby": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M9 12h.01\" /> <path d=\"M15 12h.01\" /> <path d=\"M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5\" /> <path d=\"M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1\" /> <\/svg>", "battery-medium": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <rect x=\"2\" y=\"7\" rx=\"2\" ry=\"2\" /> <line x1=\"22\" x2=\"22\" y1=\"11\" y2=\"13\" /> <line x1=\"6\" x2=\"6\" y1=\"11\" y2=\"13\" /> <line x1=\"10\" x2=\"10\" y1=\"11\" y2=\"13\" /> <\/svg>", "calendar-plus": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M8 2v4\" /> <path d=\"M16 2v4\" /> <path d=\"M21 13V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8\" /> <path d=\"M3 10h18\" /> <path d=\"M16 19h6\" /> <path d=\"M19 16v6\" /> <\/svg>", "check": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M20 6 9 17l-5-5\" /> <\/svg>", "chevron-down": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m6 9 6 6 6-6\" /> <\/svg>", "chevron-left": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m15 18-6-6 6-6\" /> <\/svg>", "chevron-right": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m9 18 6-6-6-6\" /> <\/svg>", "circle-help": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\" /> <path d=\"M12 17h.01\" /> <\/svg>", "cloud-rain": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242\" /> <path d=\"M16 14v6\" /> <path d=\"M8 14v6\" /> <path d=\"M12 16v6\" /> <\/svg>", "copy": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <rect x=\"8\" y=\"8\" rx=\"2\" ry=\"2\" /> <path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\" /> <\/svg>", "door-open": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M13 4h3a2 2 0 0 1 2 2v14\" /> <path d=\"M2 20h3\" /> <path d=\"M13 20h9\" /> <path d=\"M10 12v.01\" /> <path d=\"M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z\" /> <\/svg>", "external-link": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M15 3h6v6\" /> <path d=\"M10 14 21 3\" /> <path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\" /> <\/svg>", "eye-off": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49\" /> <path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\" /> <path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\" /> <path d=\"m2 2 20 20\" /> <\/svg>", "file-down": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\" /> <path d=\"M14 2v4a2 2 0 0 0 2 2h4\" /> <path d=\"M12 18v-6\" /> <path d=\"m9 15 3 3 3-3\" /> <\/svg>", "flag": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z\" /> <line x1=\"4\" x2=\"4\" y1=\"22\" y2=\"15\" /> <\/svg>", "flame": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\" /> <\/svg>", "footprints": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z\" /> <path d=\"M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z\" /> <path d=\"M16 17h4\" /> <path d=\"M4 13h4\" /> <\/svg>", "hand-heart": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16\" /> <path d=\"m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9\" /> <path d=\"m2 15 6 6\" /> <path d=\"M19.5 8.5c.7-.7 1.5-1.6 1.5-2.7A2.73 2.73 0 0 0 16 4a2.78 2.78 0 0 0-5 1.8c0 1.2.8 2 1.5 2.8L16 12Z\" /> <\/svg>", "handshake": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m11 17 2 2a1 1 0 1 0 3-3\" /> <path d=\"m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4\" /> <path d=\"m21 3 1 11h-2\" /> <path d=\"M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3\" /> <path d=\"M3 4h8\" /> <\/svg>", "heart-handshake": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\" /> <path d=\"M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66\" /> <path d=\"m18 15-2-2\" /> <path d=\"m15 18-2-2\" /> <\/svg>", "link": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\" /> <path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\" /> <\/svg>", "lock": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <rect x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /> <path d=\"M7 11V7a5 5 0 0 1 10 0v4\" /> <\/svg>", "log-in": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4\" /> <polyline points=\"10 17 15 12 10 7\" /> <line x1=\"15\" x2=\"3\" y1=\"12\" y2=\"12\" /> <\/svg>", "message-circle": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\" /> <\/svg>", "mountain-snow": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m8 3 4 8 5-5 5 15H2L8 3z\" /> <path d=\"M4.14 15.08c2.62-1.57 5.24-1.43 7.86.42 2.74 1.94 5.49 2 8.23.19\" /> <\/svg>", "plus": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M5 12h14\" /> <path d=\"M12 5v14\" /> <\/svg>", "printer": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\" /> <path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\" /> <rect x=\"6\" y=\"14\" rx=\"1\" /> <\/svg>", "rotate-ccw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" /> <path d=\"M3 3v5h5\" /> <\/svg>", "scale": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z\" /> <path d=\"m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z\" /> <path d=\"M7 21h10\" /> <path d=\"M12 3v18\" /> <path d=\"M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2\" /> <\/svg>", "search": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <circle cx=\"11\" cy=\"11\" r=\"8\" /> <path d=\"m21 21-4.3-4.3\" /> <\/svg>", "share-2": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <circle cx=\"18\" cy=\"5\" r=\"3\" /> <circle cx=\"6\" cy=\"12\" r=\"3\" /> <circle cx=\"18\" cy=\"19\" r=\"3\" /> <line x1=\"8.59\" x2=\"15.42\" y1=\"13.51\" y2=\"17.49\" /> <line x1=\"15.41\" x2=\"8.59\" y1=\"6.51\" y2=\"10.49\" /> <\/svg>", "smile": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M8 14s1.5 2 4 2 4-2 4-2\" /> <line x1=\"9\" x2=\"9.01\" y1=\"9\" y2=\"9\" /> <line x1=\"15\" x2=\"15.01\" y1=\"9\" y2=\"9\" /> <\/svg>", "sprout": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M7 20h10\" /> <path d=\"M10 20c5.5-2.5.8-6.4 3-10\" /> <path d=\"M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z\" /> <path d=\"M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z\" /> <\/svg>", "tent": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M3.5 21 14 3\" /> <path d=\"M20.5 21 10 3\" /> <path d=\"M15.5 21 12 15l-3.5 6\" /> <path d=\"M2 21h20\" /> <\/svg>", "trees": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z\" /> <path d=\"M7 16v6\" /> <path d=\"M13 19v3\" /> <path d=\"M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5\" /> <\/svg>", "triangle-alert": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /> <path d=\"M12 9v4\" /> <path d=\"M12 17h.01\" /> <\/svg>", "unlink": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m18.84 12.25 1.72-1.71h-.02a5.004 5.004 0 0 0-.12-7.07 5.006 5.006 0 0 0-6.95 0l-1.72 1.71\" /> <path d=\"m5.17 11.75-1.71 1.71a5.004 5.004 0 0 0 .12 7.07 5.006 5.006 0 0 0 6.95 0l1.71-1.71\" /> <line x1=\"8\" x2=\"8\" y1=\"2\" y2=\"5\" /> <line x1=\"2\" x2=\"5\" y1=\"8\" y2=\"8\" /> <line x1=\"16\" x2=\"16\" y1=\"19\" y2=\"22\" /> <line x1=\"19\" x2=\"22\" y1=\"16\" y2=\"16\" /> <\/svg>", "user-round": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <circle cx=\"12\" cy=\"8\" r=\"5\" /> <path d=\"M20 21a8 8 0 0 0-16 0\" /> <\/svg>", "user": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\" /> <circle cx=\"12\" cy=\"7\" r=\"4\" /> <\/svg>", "users": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <path d=\"M16 3.13a4 4 0 0 1 0 7.75\" /> <\/svg>", "x": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" /> <\/svg>"};</script>
 <script>
 /* Scoring, level bands and result codes for the Emotional Maturity Journey.
    Source: the six-area inventory (40 statements, scale 1 to 4) and its results chart.
@@ -743,14 +771,17 @@ if (typeof module !== 'undefined') module.exports = { CONTENT: CONTENT, LINKS: L
   var IN_ARTIFACT = !!(window.claude && typeof window.claude.use === 'function');
   var RELAY = 'https://ntfy.sh/';
   var PAL = ['#3943D0', '#C2410C', '#0F766E', '#A21CAF'];
-  var LS_KEY = 'emj.v1';
+  var LS_KEY = 'emj.v1', PFX = 'eg', TOTAL_Q = 40;
 
   /* ---------- helpers ---------- */
+/*#chunk:helpers*/
   function $(s, r) { return (r || document).querySelector(s); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function ic(n, cls) { return '<span class="ic ' + (cls || '') + '" aria-hidden="true">' + (ICONS[n] || '') + '<\/span>'; }
   function fmtDate(t) { try { return new Date(t).toLocaleDateString(RTL ? 'ar-IQ-u-nu-latn' : 'en-GB', { year: 'numeric', month: 'short', day: 'numeric' }); } catch (e) { return new Date(t).toISOString().slice(0, 10); } }
   function bidi(s) { return '<bdi>' + esc(s) + '<\/bdi>'; }
+  function resetGuess() { S.gs = 'ask'; S.guess = [-1, -1, -1, -1, -1, -1]; }
+  function peerStatus(m) { return m.done ? U.finished : (m.q > 0 ? U.inCamp + ' ' + (Math.min(5, m.ch) + 1) + ' · ' + m.q + '/' + TOTAL_Q : U.waiting); }
   function rid() { return EJ.newRoomCode() + EJ.newRoomCode().slice(0, 4); }
   var toastT;
   function toast(msg) {
@@ -768,6 +799,8 @@ if (typeof module !== 'undefined') module.exports = { CONTENT: CONTENT, LINKS: L
   }
   function copyWithToast(text) { copyText(text).then(function (ok) { toast(ok ? U.copied : U.copyFail); }); }
   function withTimeout(p, ms) { return Promise.race([p, new Promise(function (_, rej) { setTimeout(function () { rej(new Error('timeout')); }, ms); })]); }
+
+/*#end:helpers*/
 
   /* ---------- questions ---------- */
   var QS = [], CH_START = [];
@@ -836,13 +869,14 @@ if (typeof module !== 'undefined') module.exports = { CONTENT: CONTENT, LINKS: L
     top.forEach(function (m) { m.you = (m.id === G.id); });
     return top;
   }
+/*#chunk:net*/
   function b64(u8) { var s = ''; for (var i = 0; i < u8.length; i++) s += String.fromCharCode(u8[i]); return btoa(s); }
   function unb64(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
   function deriveKeys(code) {
     var enc = new TextEncoder();
     function h(s) { return crypto.subtle.digest('SHA-256', enc.encode(s)).then(function (b) { return new Uint8Array(b); }); }
-    return Promise.all([h('eg-topic:' + code), h('eg-key:' + code)]).then(function (r) {
-      var topic = 'eg' + Array.prototype.map.call(r[0].slice(0, 12), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+    return Promise.all([h(PFX + '-topic:' + code), h(PFX + '-key:' + code)]).then(function (r) {
+      var topic = PFX + Array.prototype.map.call(r[0].slice(0, 12), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
       return crypto.subtle.importKey('raw', r[1], 'AES-GCM', false, ['encrypt', 'decrypt']).then(function (key) { return { topic: topic, key: key }; });
     });
   }
@@ -859,7 +893,7 @@ if (typeof module !== 'undefined') module.exports = { CONTENT: CONTENT, LINKS: L
   function connectRoomCapability(code) {
     return withTimeout(window.claude.use('room'), 9000).then(function (rm) {
       if (!rm) throw new Error('unavailable');
-      return withTimeout(rm.join('eg-' + code), 9000).then(function (nr) {
+      return withTimeout(rm.join(PFX + '-' + code), 9000).then(function (nr) {
         nr.onPeers(function (ch) {
           var o = {};
           ch.peers.forEach(function (p) { if (p.isMe || p.kind !== 'viewer') return; var c = cleanPeer(p.presence); if (c) o[p.peer] = c; });
@@ -895,7 +929,7 @@ if (typeof module !== 'undefined') module.exports = { CONTENT: CONTENT, LINKS: L
     });
   }
   function joinGroup(code) {
-    G.status = 'connecting'; G.code = code; G.err = ''; G.t = Date.now(); G.peers = {}; S.gs = 'ask'; S.guess = [-1, -1, -1, -1, -1, -1]; save(); render();
+    G.status = 'connecting'; G.code = code; G.err = ''; G.t = Date.now(); G.peers = {}; resetGuess(); save(); render();
     var p = IN_ARTIFACT ? connectRoomCapability(code) : connectRelay(code);
     return p.then(function () {
       G.on = true; G.status = 'on'; pushNow();
@@ -915,7 +949,7 @@ if (typeof module !== 'undefined') module.exports = { CONTENT: CONTENT, LINKS: L
   }
   function leaveGroup() {
     if (G.net) { try { G.net.leave(); } catch (e) { } }
-    G.timers.forEach(clearInterval); G.timers = []; G.on = false; G.status = 'idle'; G.net = null; G.peers = {}; G.code = null; S.shareOn = false; S.gs = 'ask'; S.guess = [-1, -1, -1, -1, -1, -1]; save();
+    G.timers.forEach(clearInterval); G.timers = []; G.on = false; G.status = 'idle'; G.net = null; G.peers = {}; G.code = null; S.shareOn = false; resetGuess(); save();
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { }
     render();
   }
@@ -926,7 +960,10 @@ if (typeof module !== 'undefined') module.exports = { CONTENT: CONTENT, LINKS: L
     if (force) { clearTimeout(G.sendT); G.sendT = setTimeout(pushNow, 500); }
   }
 
+/*#end:net*/
+
   /* ---------- markers, ladder chart ---------- */
+/*#chunk:shapes*/
   function colorOf(slot, resolved) { return resolved ? PAL[slot] : 'var(--p' + slot + ')'; }
   function shapeSvg(slot, hollow, resolved) {
     var c = colorOf(slot, resolved), f = hollow ? 'none' : c, st = hollow ? 'stroke="var(--ink2)" stroke-width="2" stroke-dasharray="3 2"' : 'stroke="#fff" stroke-width="1.5"';
@@ -939,6 +976,7 @@ if (typeof module !== 'undefined') module.exports = { CONTENT: CONTENT, LINKS: L
     return '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">' + sh + '<\/svg>';
   }
   function swatch(slot, hollow, resolved) { return '<span class="mk-sw">' + shapeSvg(slot, hollow, resolved) + '<\/span>'; }
+/*#end:shapes*/
   function ladderHTML(list, prevScores, o) {
     o = o || {}; var res = !!o.resolved;
     var lanes = list.length + (prevScores ? 1 : 0), single = list.length === 1;
@@ -1050,6 +1088,7 @@ if (typeof module !== 'undefined') module.exports = { CONTENT: CONTENT, LINKS: L
     return '<div class="top"><div class="brandmark">' + ic('footprints') + '<span>' + esc(D.title) + '<\/span><\/div>' + themePicker() +
       '<a class="langlink" href="' + esc(other) + '" ' + (CFG.otherUrl ? 'target="_blank" rel="noopener"' : '') + ' lang="' + (RTL ? 'en' : 'ar') + '">' + esc(U.langLink) + '<\/a><\/div>';
   }
+/*#chunk:theme*/
   var THEMES = ['light', 'soft', 'dark'];
   function curTheme() { var t = document.documentElement.getAttribute('data-theme'); return THEMES.indexOf(t) >= 0 ? t : 'light'; }
   function themePicker() {
@@ -1063,17 +1102,19 @@ if (typeof module !== 'undefined') module.exports = { CONTENT: CONTENT, LINKS: L
     if (persist) { try { localStorage.setItem(LS_KEY + '.theme', t); } catch (e) { } }
     var top = $('#top'); if (top) top.innerHTML = topBar();
   }
+/*#end:theme*/
   function trailHTML(curCh, doneUpTo) {
     return '<div class="trail" aria-hidden="true">' + A.map(function (a, i) {
       var cls = i < doneUpTo ? 'done' : (i === curCh ? 'cur' : '');
       return '<div class="stop"><span class="node ' + cls + '">' + ic(a.icon) + '<\/span><span class="lbl">' + esc(D.areas[i].short) + '<\/span><\/div>';
     }).join('') + '<\/div>';
   }
+/*#chunk:groupui*/
   function roomBarHTML() {
     if (!G.on && G.status !== 'reconnecting') return '';
     var ms = members();
     return '<div class="roombar" id="roombar-in">' + ic('users') + '<b class="code ltr" style="font-size:.95rem">' + esc(G.code) + '<\/b><div class="avs">' + ms.map(function (m, i) {
-      var st = m.done ? '✓' : (m.q > 0 ? (U.camp + ' ' + (Math.min(5, m.ch) + 1)) : '·');
+      var st = m.done ? '✓' : (m.q > 0 ? peerStatus(m) : '·');
       return '<span class="av">' + swatch(i, false, false) + bidi(m.you ? U.you : m.nick) + ' <small class="muted">' + esc(st) + '<\/small><\/span>';
     }).join('') + '<\/div><\/div>';
   }
@@ -1144,7 +1185,7 @@ if (typeof module !== 'undefined') module.exports = { CONTENT: CONTENT, LINKS: L
         '<div><div class="eyebrow">' + esc(U.roomCode) + '<\/div><div class="code ltr">' + esc(G.code) + '<\/div><\/div>' +
         '<div class="row"><button class="btn sm" data-act="copy-invite">' + ic('link') + esc(U.copyInvite) + '<\/button><button class="btn sm sec" data-act="copy-roomcode">' + ic('copy') + esc(U.copyCodeOnly) + '<\/button><a class="btn sm sec" target="_blank" rel="noopener" href="' + esc(waLink(inviteText())) + '">' + ic('message-circle') + esc(U.whatsappInvite) + '<\/a><\/div><\/div>';
       h += '<div class="card stack"><h3>' + esc(U.members) + '<\/h3><div id="lobby">' + lobbyHTML() + '<\/div><\/div>';
-      h += '<div class="row"><button class="btn grow" data-act="play-from-group">' + ic('footprints') + esc(answeredCount() > 0 && answeredCount() < 40 ? U.resume : U.startSolo) + '<\/button><button class="btn ghost" data-act="leave">' + esc(U.leave) + '<\/button><\/div>';
+      h += '<div class="row"><button class="btn grow" data-act="play-from-group">' + ic('footprints') + esc(answeredCount() > 0 && answeredCount() < TOTAL_Q ? U.resume : U.startSolo) + '<\/button><button class="btn ghost" data-act="leave">' + esc(U.leave) + '<\/button><\/div>';
     } else {
       var pre = S.joinCode || '';
       h += '<div class="card stack"><div class="field"><label for="nick">' + esc(U.nickLabel) + '<\/label><input class="inp" id="nick" maxlength="16" autocomplete="nickname" placeholder="' + esc(U.nickPh) + '" value="' + esc(S.nick) + '"><\/div>';
@@ -1160,7 +1201,7 @@ if (typeof module !== 'undefined') module.exports = { CONTENT: CONTENT, LINKS: L
   function lobbyHTML() {
     var ms = members();
     var h = '<ul class="links">' + ms.map(function (m, i) {
-      var st = m.done ? U.finished : (m.q > 0 ? U.inCamp + ' ' + (Math.min(5, m.ch) + 1) + ' · ' + m.q + '/40' : U.waiting);
+      var st = peerStatus(m);
       return '<li style="display:flex;gap:10px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:10px">' + swatch(i, false, false) + '<span class="grow">' + bidi(m.you ? (m.nick + ' (' + U.you + ')') : m.nick) + '<\/span><small class="muted">' + esc(st) + '<\/small><\/li>';
     }).join('') + '<\/ul>';
     var total = Object.keys(G.peers).length + 1;
@@ -1172,6 +1213,7 @@ if (typeof module !== 'undefined') module.exports = { CONTENT: CONTENT, LINKS: L
   function shareBase() { return CFG.shareUrl || (location.protocol === 'file:' ? location.href.split('#')[0] : location.origin + location.pathname); }
   function inviteLink() { return shareBase() + '#room-' + G.code; }
   function inviteText() { return D.title + '\n' + inviteLink() + '\n' + U.roomCode + ': ' + G.code; }
+/*#end:groupui*/
   function resultLink(entry) { return shareBase() + '#r-' + EJ.encode(entry.s); }
 
   function resultsHTML() {
@@ -1305,6 +1347,7 @@ if (typeof module !== 'undefined') module.exports = { CONTENT: CONTENT, LINKS: L
       return '<section class="rpt-page">' + c + '<div class="rpt-foot"><span>' + esc(U.reportFoot) + '<\/span><span class="ltr-nums">' + esc(U.page) + ' ' + (i + 1) + ' / ' + n + '<\/span><\/div><\/section>';
     }).join('') + '<\/div>';
   }
+/*#chunk:pdf*/
   function loadScript(src) {
     return new Promise(function (res, rej) { var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = function () { rej(new Error('load ' + src)); }; document.head.appendChild(s); });
   }
@@ -1318,6 +1361,7 @@ if (typeof module !== 'undefined') module.exports = { CONTENT: CONTENT, LINKS: L
     var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000); return Promise.resolve();
   }
+  function pdfName(e) { return 'emotional-maturity-' + new Date(e.t).toISOString().slice(0, 10) + '-' + LANG + '.pdf'; }
   function makePdf() {
     var e = curEntry(); if (!e || S.busy) return;
     S.busy = 'pdf'; render();
@@ -1339,7 +1383,7 @@ if (typeof module !== 'undefined') module.exports = { CONTENT: CONTENT, LINKS: L
       });
       return chain.then(function () { return doc.output('blob'); });
     }).then(function (blob) {
-      return saveBlob(blob, 'emotional-maturity-' + new Date(e.t).toISOString().slice(0, 10) + '-' + LANG + '.pdf');
+      return saveBlob(blob, pdfName(e));
     }).then(function () { toast(U.pdfDone); }).catch(function (err) {
       if (err && err.code === 'declined') return; toast(U.pdfFail);
     }).then(function () { S.busy = ''; stage.innerHTML = ''; render(); });
@@ -1350,11 +1394,13 @@ if (typeof module !== 'undefined') module.exports = { CONTENT: CONTENT, LINKS: L
     setTimeout(function () { try { window.print(); } catch (x) { toast(U.pdfFail); } }, 250);
   }
 
+/*#end:pdf*/
+
   /* ---------- actions ---------- */
   var lastKey = '';
   function go(screen) { S.screen = screen; S.confirm = ''; render(); }
   function startNew() {
-    S.answers = new Array(40).fill(0); S.unsure = new Array(40).fill(false); S.ch = 0; S.q = 0; S.confirm = ''; S.gs = 'ask'; S.guess = [-1, -1, -1, -1, -1, -1]; save(); go('pledge'); schedulePush(true);
+    S.answers = new Array(40).fill(0); S.unsure = new Array(40).fill(false); S.ch = 0; S.q = 0; S.confirm = ''; resetGuess(); save(); go('pledge'); schedulePush(true);
   }
   function nextQuestion() {
     var a = A[S.ch];
