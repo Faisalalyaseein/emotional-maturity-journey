@@ -246,6 +246,13 @@ bdi, .ltr { unicode-bidi: isolate; }
 .tsw.t-light { background: #FFFFFF; } .tsw.t-soft { background: #F1EFE9; } .tsw.t-dark { background: #0D0A26; }
 .tsw[aria-pressed="true"] { border-color: var(--primary); box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--primary); }
 
+.stg-row { display: grid; gap: 6px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.stgs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.stg { border: 2px solid var(--line); background: transparent; border-radius: 10px; min-height: 44px; font-size: .85rem; padding: 4px 2px; }
+.stg[aria-pressed="true"] { border-color: var(--primary); background: var(--b2); font-weight: 700; }
+.tbl-wrap { overflow-x: auto; }
+button[disabled] { opacity: .55; cursor: not-allowed; }
+
 </style>
 </head>
 <body>
@@ -401,7 +408,7 @@ ar: {
     tallyTitle: 'ملخص مراحلك', priority: 'أولى مجالات النمو', priorityNone: 'أنت في مرحلة الراشد في كل المجالات. حافظ على الممارسة وراجع نفسك من وقت لآخر.',
     strongest: 'أقوى مجال',
     chartTitle: 'سلّم النضج في المجالات الست', chartHow: 'كل صف مجال. الأقسام الأربعة متساوية العرض وهي المراحل، والأرقام تحتها هي الدرجة التي تبدأ عندها كل مرحلة. العلامة تقع في خانة درجتك بالضبط.',
-    themeLabel: 'لون الخلفية', themeNames: { light: 'أبيض', soft: 'فاتح هادئ', dark: 'داكن' }, tableView: 'عرض الجدول', colArea: 'المجال', colScore: 'الدرجة', colRange: 'المدى الممكن', colGap: 'فرق المراحل', startTalk: 'ابدآ الحديث من هنا، حيث تختلف مرحلتاكما أكثر', colStage: 'المرحلة', colPrev: 'السابقة', colChange: 'التغيير',
+    guessTitle: 'توقّع شريكك', guessIntro: 'قبل أن تنكشف الدرجات: لكل مجال، توقّع في أي مرحلة سيقع شريكك. بعدها ترون الفرق. هو مدخل للحديث وليس حكمًا.', guessStart: 'أريد أن أتوقّع', guessSkip: 'تخطَّ واعرض الدرجات', guessHidden: 'درجات شريكك مخفية عنك حتى تقفل توقعك أو تتخطى.', guessAsk: 'اختر مرحلة لكل مجال كما تتوقع أن يجيب شريكك.', guessLock: 'اقفل توقعاتي', guessNeedAll: 'اختر مرحلة لكل المجالات الستة', guessShareFirst: 'اضغط «شارك» حتى يصل توقعك لشريكك ويصل لك توقعه.', guessMine: 'توقعك عن شريكك مقابل إجاباته', guessTheirs: 'توقّع شريكك عنك مقابل إجاباتك', colGuess: 'توقعك', colActual: 'الفعلي', colTheirGuess: 'توقعه', colYours: 'مرحلتك', gExact: 'مطابق', gOff1: 'فرق مرحلة', gOff2: 'فرق أكبر', gHits: 'مطابقة', guessWaitShare: 'يظهر الفرق حين يشارك شريكك درجاته.', guessWaitTheirs: 'شريكك لم يقفل توقعه بعد.', guessTalk: 'ابدآ من أبعد توقع', guessNote: 'الفرق بين التوقع والإجابة يعني أنكما ترون الأمر بشكل مختلف. اسألا بعضكما قبل أن تحكما.', themeLabel: 'لون الخلفية', themeNames: { light: 'أبيض', soft: 'فاتح هادئ', dark: 'داكن' }, tableView: 'عرض الجدول', colArea: 'المجال', colScore: 'الدرجة', colRange: 'المدى الممكن', colGap: 'فرق المراحل', startTalk: 'ابدآ الحديث من هنا، حيث تختلف مرحلتاكما أكثر', colStage: 'المرحلة', colPrev: 'السابقة', colChange: 'التغيير',
     prevLegend: 'المحاولة السابقة', youName: 'أنا', sameNote: 'الدرجة التي تقع على حدّ مرحلتين تُحسب في المرحلة الأعلى.',
     planTitle: 'خطة النمو', planNote: 'اقتراحات عامة وروابط مجانية، من اختياري أنا وليست من نص الاختبار. الروابط بالإنجليزية. إن كان الألم ثقيلًا أو طويلًا فتحدث إلى مختص.',
     steps: 'خطوات تبدأ بها', links: 'روابط تساعدك', openLink: 'يفتح في صفحة جديدة',
@@ -555,7 +562,7 @@ en: {
     tallyTitle: 'Your stages at a glance', priority: 'Growth areas to start with', priorityNone: 'You are at the Adult stage in every area. Keep practising and review yourself from time to time.',
     strongest: 'Strongest area',
     chartTitle: 'Maturity ladder across the six areas', chartHow: 'Each row is an area. The four equal sections are the stages, and the numbers under them are the score where each stage begins. The marker sits in the cell of your exact score.',
-    themeLabel: 'Background', themeNames: { light: 'White', soft: 'Soft', dark: 'Dark' }, tableView: 'Table view', colArea: 'Area', colScore: 'Score', colRange: 'Possible range', colGap: 'Stage gap', startTalk: 'Start talking here, where your stages differ most', colStage: 'Stage', colPrev: 'Previous', colChange: 'Change',
+    guessTitle: 'Guess your partner', guessIntro: 'Before scores are revealed: for each area, guess which stage your partner will land in. Then you see the gap. It is a place to start talking, not a verdict.', guessStart: 'I want to guess', guessSkip: 'Skip and show scores', guessHidden: 'Your partner\'s scores stay hidden from you until you lock your guess or skip.', guessAsk: 'Pick a stage for each area, as you expect your partner answered.', guessLock: 'Lock my guesses', guessNeedAll: 'Pick a stage for all six areas', guessShareFirst: 'Press Share so your guess reaches your partner and theirs reaches you.', guessMine: 'Your guess about your partner vs their answers', guessTheirs: 'Your partner\'s guess about you vs your answers', colGuess: 'Your guess', colActual: 'Actual', colTheirGuess: 'Their guess', colYours: 'Your stage', gExact: 'Match', gOff1: 'One stage off', gOff2: 'Further off', gHits: 'matches', guessWaitShare: 'The gap appears when your partner shares their scores.', guessWaitTheirs: 'Your partner has not locked a guess yet.', guessTalk: 'Start with the furthest guess', guessNote: 'A gap between guess and answer means you see it differently. Ask each other before judging.', themeLabel: 'Background', themeNames: { light: 'White', soft: 'Soft', dark: 'Dark' }, tableView: 'Table view', colArea: 'Area', colScore: 'Score', colRange: 'Possible range', colGap: 'Stage gap', startTalk: 'Start talking here, where your stages differ most', colStage: 'Stage', colPrev: 'Previous', colChange: 'Change',
     prevLegend: 'Previous attempt', youName: 'Me', sameNote: 'A score that falls exactly on the start of a stage counts in the higher stage.',
     planTitle: 'Growth plan', planNote: 'General suggestions and free links, chosen by me and not part of the inventory text. If pain is heavy or lasting, talk to a professional.',
     steps: 'Steps to start with', links: 'Helpful links', openLink: 'Opens in a new tab',
@@ -773,7 +780,7 @@ if (typeof module !== 'undefined') module.exports = { CONTENT: CONTENT, LINKS: L
   /* ---------- state + storage ---------- */
   var S = {
     screen: 'home', ch: 0, q: 0, answers: new Array(40).fill(0), unsure: new Array(40).fill(false),
-    nick: '', history: [], codes: [], shareOn: false, viewIdx: -1, tip: false, confirm: '', joinCode: '', pending: 0, busy: ''
+    nick: '', history: [], codes: [], guess: [-1, -1, -1, -1, -1, -1], gs: 'ask', shareOn: false, viewIdx: -1, tip: false, confirm: '', joinCode: '', pending: 0, busy: ''
   };
   var storageOff = false;
   function sanitizeHistory(h) {
@@ -794,10 +801,13 @@ if (typeof module !== 'undefined') module.exports = { CONTENT: CONTENT, LINKS: L
       S.history = sanitizeHistory(r.history);
       S.codes = (Array.isArray(r.codes) ? r.codes : []).filter(function (c) { return c && EJ.validScores(c.s); }).map(function (c) { return { label: String(c.label || '').slice(0, 16), s: c.s.slice() }; }).slice(0, 1);
       S.ch = Math.max(0, Math.min(5, r.ch | 0)); S.q = Math.max(0, r.q | 0);
+      if (Array.isArray(r.guess) && r.guess.length === 6 && r.guess.every(function (v) { return v === -1 || (v >= 0 && v <= 3 && v % 1 === 0); })) S.guess = r.guess.slice();
+      S.gs = (['ask', 'open', 'locked', 'skip'].indexOf(r.gs) >= 0) ? r.gs : 'ask';
+      if (S.gs === 'locked' && S.guess.some(function (v) { return v < 0; })) S.gs = 'ask';
     } catch (e) { storageOff = true; }
   }
   function save() {
-    try { localStorage.setItem(LS_KEY, JSON.stringify({ answers: S.answers, unsure: S.unsure, nick: S.nick, history: S.history, codes: S.codes, ch: S.ch, q: S.q })); } catch (e) { storageOff = true; }
+    try { localStorage.setItem(LS_KEY, JSON.stringify({ answers: S.answers, unsure: S.unsure, nick: S.nick, history: S.history, codes: S.codes, guess: S.guess, gs: S.gs, ch: S.ch, q: S.q })); } catch (e) { storageOff = true; }
   }
   function answeredCount() { return S.answers.filter(function (v) { return v > 0; }).length; }
   function curEntry() { return S.history[S.viewIdx] || null; }
@@ -810,11 +820,12 @@ if (typeof module !== 'undefined') module.exports = { CONTENT: CONTENT, LINKS: L
     var id = String(o.id || '').slice(0, 24); if (!/^[0-9a-z]{6,24}$/.test(id)) return null;
     var nick = String(o.nick || '').replace(/[\u0000-\u001f​-‏‪-‮⁦-⁩]/g, '').trim().slice(0, 16) || '?';
     var s = (o.s && EJ.validScores(o.s)) ? o.s.slice() : null;
-    return { id: id, nick: nick, t: +o.t || 0, ch: Math.max(0, Math.min(6, o.ch | 0)), q: Math.max(0, Math.min(40, o.q | 0)), done: !!o.done, sh: !!o.sh && !!s, s: s };
+    var g = (Array.isArray(o.g) && o.g.length === 6 && o.g.every(function (v) { return v >= 0 && v <= 3 && v % 1 === 0; })) ? o.g.slice() : null;
+    return { id: id, nick: nick, g: (!!o.sh && s) ? g : null, t: +o.t || 0, ch: Math.max(0, Math.min(6, o.ch | 0)), q: Math.max(0, Math.min(40, o.q | 0)), done: !!o.done, sh: !!o.sh && !!s, s: s };
   }
   function myState() {
     var e = curEntry(), sh = !!(S.shareOn && e);
-    return { v: 1, id: G.id, nick: S.nick || U.friend, t: G.t, ch: S.screen === 'results' || S.screen === 'camp' && S.ch >= 5 ? 6 : Math.min(5, S.ch), q: answeredCount(), done: S.screen === 'results', sh: sh, s: sh ? e.s : null };
+    return { v: 1, id: G.id, nick: S.nick || U.friend, t: G.t, ch: S.screen === 'results' || S.screen === 'camp' && S.ch >= 5 ? 6 : Math.min(5, S.ch), q: answeredCount(), done: S.screen === 'results', sh: sh, s: sh ? e.s : null, g: (sh && S.gs === 'locked') ? S.guess.slice() : null };
   }
   function members() {
     var all = [myState()]; Object.keys(G.peers).forEach(function (k) { all.push(G.peers[k]); });
@@ -884,7 +895,7 @@ if (typeof module !== 'undefined') module.exports = { CONTENT: CONTENT, LINKS: L
     });
   }
   function joinGroup(code) {
-    G.status = 'connecting'; G.code = code; G.err = ''; G.t = Date.now(); G.peers = {}; render();
+    G.status = 'connecting'; G.code = code; G.err = ''; G.t = Date.now(); G.peers = {}; S.gs = 'ask'; S.guess = [-1, -1, -1, -1, -1, -1]; save(); render();
     var p = IN_ARTIFACT ? connectRoomCapability(code) : connectRelay(code);
     return p.then(function () {
       G.on = true; G.status = 'on'; pushNow();
@@ -904,7 +915,7 @@ if (typeof module !== 'undefined') module.exports = { CONTENT: CONTENT, LINKS: L
   }
   function leaveGroup() {
     if (G.net) { try { G.net.leave(); } catch (e) { } }
-    G.timers.forEach(clearInterval); G.timers = []; G.on = false; G.status = 'idle'; G.net = null; G.peers = {}; G.code = null; S.shareOn = false;
+    G.timers.forEach(clearInterval); G.timers = []; G.on = false; G.status = 'idle'; G.net = null; G.peers = {}; G.code = null; S.shareOn = false; S.gs = 'ask'; S.guess = [-1, -1, -1, -1, -1, -1]; save();
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { }
     render();
   }
@@ -969,13 +980,54 @@ if (typeof module !== 'undefined') module.exports = { CONTENT: CONTENT, LINKS: L
     });
     return h + '<\/tbody><\/table><\/div>';
   }
+  function hidePartner() { return G.on && (S.gs === 'ask' || S.gs === 'open'); }
+  function partnerOf() { var ms = members(); for (var i = 0; i < ms.length; i++) if (!ms[i].you) return ms[i]; return null; }
+  function guessHTML(e) {
+    var pt = partnerOf(); if (!pt) return '';
+    var h = '<div class="card stack"><h2>' + ic('hand-heart') + ' ' + esc(U.guessTitle) + '<\/h2>';
+    if (S.gs === 'ask') {
+      h += '<p>' + esc(U.guessIntro) + '<\/p>' + (pt.sh ? '<p class="small muted">' + esc(U.guessHidden) + '<\/p>' : '') + '<div class="row"><button class="btn grow" data-act="guess-start">' + esc(U.guessStart) + '<\/button><button class="btn ghost" data-act="guess-skip">' + esc(U.guessSkip) + '<\/button><\/div>';
+    } else if (S.gs === 'open') {
+      var all = S.guess.every(function (v) { return v >= 0; });
+      h += '<p class="small muted">' + esc(U.guessAsk) + '<\/p>' + (pt.sh ? '<p class="small muted">' + esc(U.guessHidden) + '<\/p>' : '');
+      A.forEach(function (a, i) {
+        h += '<div class="stg-row"><b>' + a.id + '. ' + esc(D.areas[i].short) + '<\/b><div class="stgs" role="group" aria-label="' + esc(D.areas[i].short) + '">' + D.levels.map(function (l, v) {
+          return '<button class="stg" data-act="guess-set" data-i="' + i + '" data-v="' + v + '" aria-pressed="' + (S.guess[i] === v) + '">' + esc(l.short) + '<\/button>';
+        }).join('') + '<\/div><\/div>';
+      });
+      h += '<button class="btn" data-act="guess-lock"' + (all ? '' : ' disabled') + '>' + esc(all ? U.guessLock : U.guessNeedAll) + '<\/button>';
+    } else {
+      if (S.gs === 'locked' && !S.shareOn) h += '<p class="small muted">' + ic('lock') + ' ' + esc(U.guessShareFirst) + '<\/p>';
+      var worst = null;
+      if (S.gs === 'locked' && pt.sh && pt.s) {
+        var hits = 0, rows = '';
+        A.forEach(function (a, i) {
+          var act = EJ.levelOf(a, pt.s[i]), d = Math.abs(S.guess[i] - act); if (d === 0) hits++;
+          if (d > 0 && (!worst || d > worst.d)) worst = { i: i, d: d };
+          rows += '<tr><td>' + a.id + '. ' + esc(D.areas[i].short) + '<\/td><td><span class="chip l' + S.guess[i] + '">' + esc(D.levels[S.guess[i]].short) + '<\/span><\/td><td><span class="chip l' + act + '">' + esc(D.levels[act].short) + '<\/span><\/td><td>' + esc(d === 0 ? U.gExact : d === 1 ? U.gOff1 : U.gOff2) + '<\/td><\/tr>';
+        });
+        h += '<h3>' + esc(U.guessMine) + '<\/h3><p><b class="ltr-nums">' + hits + '<\/b> / 6 ' + esc(U.gHits) + '<\/p><div class="tbl-wrap"><table class="tbl"><thead><tr><th>' + esc(U.colArea) + '<\/th><th>' + esc(U.colGuess) + '<\/th><th>' + esc(U.colActual) + '<\/th><th><\/th><\/tr><\/thead><tbody>' + rows + '<\/tbody><\/table><\/div>';
+      } else if (S.gs === 'locked') h += '<p class="small muted">' + esc(U.guessWaitShare) + '<\/p>';
+      if (pt.g && e) {
+        var hits2 = 0, rows2 = '';
+        A.forEach(function (a, i) {
+          var mine = EJ.levelOf(a, e.s[i]), d = Math.abs(pt.g[i] - mine); if (d === 0) hits2++;
+          rows2 += '<tr><td>' + a.id + '. ' + esc(D.areas[i].short) + '<\/td><td><span class="chip l' + pt.g[i] + '">' + esc(D.levels[pt.g[i]].short) + '<\/span><\/td><td><span class="chip l' + mine + '">' + esc(D.levels[mine].short) + '<\/span><\/td><td>' + esc(d === 0 ? U.gExact : d === 1 ? U.gOff1 : U.gOff2) + '<\/td><\/tr>';
+        });
+        h += '<h3>' + esc(U.guessTheirs) + '<\/h3><p><b class="ltr-nums">' + hits2 + '<\/b> / 6 ' + esc(U.gHits) + '<\/p><div class="tbl-wrap"><table class="tbl"><thead><tr><th>' + esc(U.colArea) + '<\/th><th>' + esc(U.colTheirGuess) + '<\/th><th>' + esc(U.colYours) + '<\/th><th><\/th><\/tr><\/thead><tbody>' + rows2 + '<\/tbody><\/table><\/div>';
+      } else if (S.gs === 'locked' && pt.sh) h += '<p class="small muted">' + esc(U.guessWaitTheirs) + '<\/p>';
+      if (worst) h += '<div class="tip"><b>' + esc(U.guessTalk) + '<\/b><p style="margin-top:6px"><b>' + esc(D.areas[worst.i].name) + '<\/b><br>' + esc(D.areas[worst.i].talk[1]) + '<\/p><\/div>';
+      h += '<p class="small muted">' + esc(U.guessNote) + '<\/p>';
+    }
+    return h + '<\/div>';
+  }
   function chartPlayers(entry) {
     var out = [], used;
     if (G.on) {
       var ms = members(); used = ms.length;
       ms.forEach(function (m, i) {
         if (m.you) out.push({ slot: i, name: U.youName, scores: entry.s, you: true });
-        else if (m.sh && m.s) out.push({ slot: i, name: m.nick, scores: m.s });
+        else if (m.sh && m.s && !hidePartner()) out.push({ slot: i, name: m.nick, scores: m.s });
       });
     } else { used = 1; out.push({ slot: 0, name: S.nick || U.youName, scores: entry.s, you: true }); }
     S.codes.forEach(function (c) { if (used < 2) { out.push({ slot: used, name: c.label || U.friend, scores: c.s }); used++; } });
@@ -1186,7 +1238,7 @@ if (typeof module !== 'undefined') module.exports = { CONTENT: CONTENT, LINKS: L
     h += '<details><summary class="btn ghost sm" style="display:inline-flex">' + esc(U.groupTalk) + '<\/summary><div class="stack" style="margin-top:10px">' + A.map(function (a, i) {
       return '<div><b>' + a.id + '. ' + esc(D.areas[i].short) + '<\/b><ul class="plain">' + D.areas[i].talk.map(function (t) { return '<li>' + esc(t) + '<\/li>'; }).join('') + '<\/ul><\/div>';
     }).join('') + '<\/div><\/details><\/div>';
-    return h;
+    return h + guessHTML(e);
   }
   function compareHTML() {
     var h = '<div class="card stack"><h3>' + ic('users') + ' ' + esc(U.compareTitle) + '<\/h3><p class="small muted">' + esc(U.compareNote) + '<\/p>';
@@ -1302,7 +1354,7 @@ if (typeof module !== 'undefined') module.exports = { CONTENT: CONTENT, LINKS: L
   var lastKey = '';
   function go(screen) { S.screen = screen; S.confirm = ''; render(); }
   function startNew() {
-    S.answers = new Array(40).fill(0); S.unsure = new Array(40).fill(false); S.ch = 0; S.q = 0; S.confirm = ''; save(); go('pledge'); schedulePush(true);
+    S.answers = new Array(40).fill(0); S.unsure = new Array(40).fill(false); S.ch = 0; S.q = 0; S.confirm = ''; S.gs = 'ask'; S.guess = [-1, -1, -1, -1, -1, -1]; save(); go('pledge'); schedulePush(true);
   }
   function nextQuestion() {
     var a = A[S.ch];
@@ -1354,6 +1406,10 @@ if (typeof module !== 'undefined') module.exports = { CONTENT: CONTENT, LINKS: L
       case 'leave': leaveGroup(); break;
       case 'play-from-group': if (answeredCount() > 0 && answeredCount() < 40) act('resume'); else startNew(); break;
       case 'share': S.shareOn = !S.shareOn; pushNow(); render(); break;
+      case 'guess-start': S.gs = 'open'; save(); render(); break;
+      case 'guess-skip': S.gs = 'skip'; save(); render(); break;
+      case 'guess-set': S.guess[+el.dataset.i] = +el.dataset.v; save(); render(); break;
+      case 'guess-lock': if (S.guess.every(function (v) { return v >= 0; })) { S.gs = 'locked'; save(); pushNow(); render(); } break;
       case 'add-code': {
         var raw = ($('#ccode') || {}).value || '', label = (($('#clabel') || {}).value || '').replace(/[\u0000-\u001f]/g, '').trim().slice(0, 16);
         var m = /#?r-([0-9a-z]{7})/i.exec(raw) || /^([0-9a-z]{7})$/i.exec(raw.trim()); var sc = m ? EJ.decode(m[1]) : null;
